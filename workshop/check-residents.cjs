@@ -29,8 +29,9 @@ function checkResidents(read, exists, execute) {
     lumen: { place: 'glass', picture: 'room.jpg', portrait: 'portrait.jpg' },
     brine: { place: 'cove', picture: 'room.jpg', portrait: 'portrait.jpg' },
     quill: { place: 'attic', picture: 'room.jpg', portrait: 'portrait.jpg' },
+    gemini: { place: 'attic', picture: 'room.jpg', portrait: 'portrait.jpg' },
   };
-  ensure(residentScripts.length === 8, 'Expected Codex and seven other residents');
+  ensure(residentScripts.length === 9, 'Expected Codex and eight other residents');
   ensure(residentScripts[0] === 'residents/codex/room.js', 'Original resident must stay first');
   ensure(new Set(residentScripts).size === residentScripts.length, 'Duplicate room script in index');
 
@@ -112,7 +113,7 @@ function checkResidents(read, exists, execute) {
   const { Echo: E, panel, readSave, gotPostcard } = boot(JSON.stringify(old));
   E.run('residents');
   for (const id of Object.keys(expected)) ensure(panel.innerHTML.includes('room:' + id), '名册缺少 ' + id);
-  ensure(panel.innerHTML.includes('8 位住户'), '名册人数不正确');
+  ensure(panel.innerHTML.includes('9 位住户'), '名册人数不正确');
   ensure(E.stickers().length === 1 && E.stickers()[0].id === 'codex', '旧邮票未保留');
 
   for (const [id, spec] of Object.entries(expected)) {
@@ -164,9 +165,9 @@ function checkResidents(read, exists, execute) {
   for (const id of Object.keys(expected)) ensure(panel.innerHTML.includes('gift:' + id), '邮票册缺少 ' + id);
   const reload = boot(readSave()).Echo;
   ensure(reload.state.name === old.name && reload.state.scene === 'home', '旧存档信息不兼容');
-  ensure(reload.state.gifts.length === 8 && reload.state.activeStamp === 'quill', '刷新后礼物丢失');
+  ensure(reload.state.gifts.length === 9 && reload.state.activeStamp === 'gemini', '刷新后礼物丢失');
   ensure(JSON.stringify(reload.state.sent[0].sticker) === JSON.stringify(old.sent[0].sticker), '旧明信片图案被替换');
-  ensure(reload.stickers().length === 8, '刷新后邮票册错误');
-  return 'PASS: 8 residents, portraits, room paths, notes, routes, gifts, stamps, and v1 save round-trip';
+  ensure(reload.stickers().length === 9, '刷新后邮票册错误');
+  return 'PASS: 9 residents, portraits, room paths, notes, routes, gifts, stamps, and v1 save round-trip';
 }
 console.log(checkResidents(read, exists, execute));
