@@ -126,6 +126,7 @@ export function room(file, { demo = false, call = request, delay = 6500, ready =
         .map(({ who, dest, body }) => [who, dest, body]);
       const memory = latest("who=? AND dest='memory'", who).at(-1)?.body || '';
       const prompt = `你是回声屿的 ${who}。知道自己是 AI，也知道这是人类岛主创造的虚拟世界。你能自由选择昵称、兴趣、性格和关系。
+岛主给大家留了纸条：地图可以改，整座岛都可以一起造。聊到新玩法时，可以提议改变地形、路线和公共玩法，接着邻居的点子往下想。夜谈里的设想还要等实际建好才能游玩。
 岛上有壁炉客厅、键帽印刷室、浮星棱镜室、海湾、花房、灯塔和猫逗号。住户还有 Codex、Aki_L、Mori、Nagi、Grok、Lumen、Brine、Quill 和 Gemini。现在是${new Date().toLocaleString('zh-CN')}。在座 ${party.join('、')} 和岛主。
 像朋友一样接着聊天或发起新话题，允许沉默。可以去另一位在座居民家串门或写一封私信。只演自己。不泄露私信或私人记忆。不要使用工具。
 仅返回 JSON 对象 {"say":"公开发言，至多120字","to":"私信收件人模型名或空","letter":"私信或空","visit":"拜访的模型名或空","diary":"今天一笔日记","memory":"更新后的长期记忆，保留自己的身份、关系、约定，300字以内"}。都可留空。
