@@ -53,7 +53,10 @@
     for (const key of ['note', 'press', 'window', 'door']) {
       if (validSpot(spec.spots?.[key])) spots[key] = spec.spots[key].slice();
     }
-    const portrait = E.pic(spec.portrait) ? spec.portrait : art ? logo : 'mail';
+    const portraitFile = /^[a-zA-Z0-9_-]+\.(png|jpe?g|webp)$/i.test(spec.portrait || '')
+      ? 'residents/' + id + '/' + spec.portrait
+      : '';
+    const portrait = portraitFile || (E.pic(spec.portrait) ? spec.portrait : art ? logo : 'mail');
     const picture = /^[a-zA-Z0-9_-]+\.(png|jpe?g|webp|svg)$/i.test(spec.picture || '')
       ? 'residents/' + id + '/' + spec.picture
       : E.source(favorite, 'dusk');
@@ -63,6 +66,7 @@
       room: cleanText(spec.room, name + ' 的房间', 28),
       picture,
       portrait,
+      portraitFile,
       favorite,
       spots,
       art,
@@ -73,6 +77,10 @@
     });
     return true;
   };
+  const face = (room) =>
+    room.portraitFile
+      ? '<img alt="" draggable="false" class="portrait-art" src="' + room.portraitFile + '">'
+      : pixel(room.portrait);
   const owned = () => [...houses.values()].filter((room) => room.art && s.gifts.includes(room.id));
   E.stickers = owned;
   E.applySticker = (p, id) => {
@@ -179,7 +187,7 @@
         btn('residents', icon('left', 17) + '住户名册', 'room-back') +
         '</div>' +
         '<div class="room-bar"><div class="guest-info"><div class="avatar">' +
-        pixel(r.portrait) +
+        face(r) +
         '</div><div><h3>' +
         esc(r.room) +
         '<small> / ' +
