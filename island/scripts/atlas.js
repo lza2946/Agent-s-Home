@@ -23,7 +23,7 @@
     const action=btn('explore',icon('eye',18)+'环顾四周','map-home');
     E.open('回声屿航海图','<div class="archipelago"><img src="island/scenes/chart.png" alt="花房、小屋、沙滩和对岸灯塔之间的航线。">'+
       '<div class="chart-heading"><strong>回声屿航海图</strong><span>'+s.visited.length+' / 7 &nbsp; 已到访</span></div><div class="map-anchors">'+screen+'</div></div>'+
-      '<div class="map-foot"><span>'+icon('pin',18)+'你在'+E.here()+'</span>'+action+homeMarker+'</div>',{cls:'atlas',noHead:true});
+      '<div class="map-foot"><span>'+icon('pin',18)+'你在'+E.here()+'</span>'+btn('residents','住户名册','map-home')+action+homeMarker+'</div>',{cls:'atlas',noHead:true});
   }
   function route(){
     E.open('通往云端的路','<div class="center-art">'+pixel('whale')+'</div>'+
@@ -35,10 +35,11 @@
       '<div class="pocket '+(s.found[key]?'full':'empty')+'">'+pixel(art(key))+'</div><b>'+title+'</b><small>'+(s.found[key]?'已放上壁炉架':'查看线索')+'</small>','item')).join('');
     const extras=[['tea','薄荷茶','杯底藏了一头鲸。','heart','go:home'],['bottle','漂流瓶的信','玻璃上结了一层盐霜。','mail','read:drift'],
       ['whale','邮差的信','回声屿上空，来自阿洄。','whale','read:dream'],['pet','逗号的心','七个地方，一只跟屁猫。','cat0','cats']];
-    E.open('随身背包','<p class="leadtext">我把你的宝贝摆在小屋的壁炉架上了。</p>'+
+    E.open('随身背包','<p class="leadtext">'+(E.nFound()?'我把你的宝贝摆在小屋的壁炉架上了。':'在岛上找到的回声，会摆在小屋的壁炉架上。')+'</p>'+
       '<div class="trio">'+items+'</div><h3>沿途的小事</h3><div class="group">'+
       row('cats','逗号的脚印',s.cats.length+' / 7 处摸过它的脑袋','cat1')+
       row('inbox','岛上的信件','已拆 '+s.mail.length+' 封 · 寄回 '+s.sent.length+' 张','mail')+
+      row('stamps','住户的邮票册','已收藏 '+E.stickers().length+' 枚 · 去茶几旁拜访住户','book')+
       extras.filter(([flag])=>E.has(flag)).map(([,a,b,c,k])=>row(k,a,b,c)).join('')+
       '</div>'+actions(btn('journal','查看手记','link'),goBtn('home','回小屋')),{sub:'三种回声    '+E.nFound()+' / 3',cls:'inventory'});
   }
@@ -92,7 +93,7 @@
     el.setAttribute('aria-checked',String(s[key]));
   }
   function keys(){
-    const combos=[['M','地图'],['B','背包'],['J','手记'],['P','相机'],['H','回家'],['E','环顾四周'],['T','切换时光'],['V','只看风景'],['F','全屏'],['S','开关声音'],['空格','按住看标记'],['Esc','退出弹窗']];
+    const combos=[['M','地图'],['B','背包'],['J','手记'],['P','相机'],['H','回家'],['E','环顾四周'],['T','切换时光'],['V','只看风景'],['F','全屏'],['S','开关声音'],['R','住户名册'],['?','设置'],['空格','按住看标记'],['Esc','退出弹窗']];
     E.open('在岛上散步','<p>发光的地方可以点，很多没发光的东西也可以。点左下角的我，选「附近有什么」就能看到清单。竖屏时，用手指左右滑动看全景。</p><div class="keys">'+
       combos.map(([key,txt])=>'<span><kbd>'+key+'</kbd>'+txt+'</span>').join('')+'</div><p class="small">不想做任务也没关系，随时回小屋喝杯茶。所有声音都可以单独调节。</p>',{back:'settings',sub:'操作说明'});
   }
@@ -105,7 +106,7 @@
       const file=this.files[0]; if(!file)return;
       const error=$('backupError');
       try {
-        if(file.size>180000)throw new Error();
+        if(file.size>500000)throw new Error();
         const obj=E.safeState(JSON.parse(await file.text()));
         if(this.isConnected)confirmSave(obj);
       }catch{error.textContent='这份文件读不出来。请选择回声屿导出的 JSON 存档。';this.value='';}

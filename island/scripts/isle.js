@@ -57,7 +57,7 @@
     v:1,scene:'garden',phase:'dusk',visited:['garden'],name:'',garden:0,color:0,
     found:{...cleared},flags:[],cats:[],mail:[],sent:[],stamps:[],telescope:0,
     beam:false,volume:50,fx:65,quiet:matchMedia('(prefers-reduced-motion: reduce)').matches,
-    sound:false,draft:'',returnAddress:'',postedAt:0,light:0,shots:{}
+    sound:false,draft:'',returnAddress:'',postedAt:0,light:0,shots:{},gifts:[],activeStamp:''
   });
   const int=(v,a,b,otherwise=0)=>Number.isInteger(v)&&v>=a&&v<=b?v:otherwise;
   const validString=(v,n)=>typeof v==='string'?v.slice(0,n):'';
@@ -80,6 +80,9 @@
     s.quiet=typeof obj.quiet==='boolean'?obj.quiet:s.quiet;
     s.draft=validString(obj.draft,80);s.returnAddress=validString(obj.returnAddress,16);
     s.postedAt=s.beam?int(obj.postedAt,0,4102444800000):0;
+    const validId=v=>typeof v==='string'&&/^[a-z][a-z0-9-]{0,35}$/.test(v);
+    if(Array.isArray(obj.gifts))s.gifts=[...new Set(obj.gifts.filter(validId))].slice(0,1000);
+    s.activeStamp=s.gifts.includes(obj.activeStamp)?obj.activeStamp:'';
     const moment=p=>({
       scene:p.scene,at:int(p.at,0,4102444800000),phase:p.phase==='sun'?'sun':'dusk',
       color:int(p.color,0,3),garden:int(p.garden,0,3),beam:p.beam===true,
@@ -90,7 +93,8 @@
     for(const key of s.stamps)s.shots[key]=moment(obj.shots[key]);
     if(Array.isArray(obj.sent))s.sent=obj.sent.filter(p=>p&&scenes.includes(p.scene)&&typeof p.body==='string').slice(0,100).map(p=>({
       body:validString(p.body,80),to:validString(p.to,16),author:validString(p.author,16),scene:p.scene,
-      ...moment(p),delivered:!!p.delivered
+      ...moment(p),delivered:!!p.delivered,
+      sticker:Array.isArray(p.sticker)&&p.sticker.length===16&&p.sticker.every(v=>typeof v==='string'&&/^[0-9a-f.]{16}$/.test(v))?p.sticker:null
     }));
     return s;
   };

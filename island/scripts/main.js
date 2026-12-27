@@ -104,6 +104,7 @@
       put('shelf','壁炉架',1329,358,255,165,'minor',44,28);
       put('fire','烤火',1330,575,206,177,'minor',52,42);
       put('books','翻开藏书',149,345,243,331,'',53,40);
+      put('residents','住户名册',828,684,155,107,'',42,29);
       put('go:tower','望归灯塔',933,424,115,124,'silent');
     }
     if(s.scene==='attic'){
@@ -278,7 +279,7 @@
     }
     if(ev.key===' '&&ev.target.tagName!=='BUTTON'){ev.preventDefault();game.classList.add('hints');return;}
     if(pan&&['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();E.panTo(focus+(ev.key==='ArrowLeft'?-.2:.2));return;}
-    const command=({m:'map',b:'bag',j:'journal',p:'camera',h:'go:home',v:'view',t:'time',s:'sound',f:'expand','?':'settings',e:'explore'})[ev.key.toLowerCase()];
+    const command=({m:'map',b:'bag',j:'journal',p:'camera',h:'go:home',v:'view',t:'time',s:'sound',f:'expand','?':'settings',e:'explore',r:'residents'})[ev.key.toLowerCase()];
     if(command){ev.preventDefault();E.run(command);}
   });
   window.addEventListener('keyup',ev=>{if(ev.key===' ')game.classList.remove('hints');});

@@ -98,7 +98,8 @@
     g.fillStyle='#d1e0cf';g.fillRect(1537,1028,165,166);
     g.strokeStyle='#80593e';g.lineWidth=4;g.setLineDash([4,7]);g.strokeRect(1537,1028,165,166);g.setLineDash([]);
     g.lineWidth=2;g.strokeRect(1545,1036,149,150);
-    g.imageSmoothingEnabled=false;g.drawImage(E.pic(stamp),1557,1044,124,124);
+    g.imageSmoothingEnabled=false;
+    if(!E.printSticker(g,p.sticker,1564,1051,7))g.drawImage(E.pic(stamp),1557,1044,124,124);
     g.font='bold 16px Consolas,monospace';g.fillStyle='#31616b';g.fillText('E C H O   M A I L',1558,1176,129);
     g.save();g.translate(1450,1110);g.rotate(-.19);g.strokeStyle=g.fillStyle='#a6483ddb';g.lineWidth=3;
     for(const radius of [81,90]){g.beginPath();g.arc(0,0,radius,0,Math.PI*2);g.stroke();}
@@ -172,10 +173,14 @@
   function compose(input){
     const sending=input.scene==='sky'&&s.beam;
     const p=current={...input,to:s.returnAddress||'窗边的 Codex',body:s.draft||notes[input.scene],author:s.name||'来访的朋友',delivered:sending};
+    E.applySticker(p,s.activeStamp);
+    const choices=E.stickers();
+    const options=choices.length?'<label class="stamps-select">邮票<select id="postStamp"><option value="">岛上的风景</option>'+
+      choices.map(r=>'<option value="'+r.id+'" '+(s.activeStamp===r.id?'selected':'')+'>'+esc(r.title)+' · '+esc(r.name)+'</option>').join('')+'</select></label>':'';
     E.open('寄回小屋',picture(p,true)+'<div class="post-fields"><label>收件人<input maxlength="16" id="postTo" value="'+esc(p.to)+'" placeholder="窗边的 Codex"></label>'+
       '<label>落款<input maxlength="16" id="postName" value="'+esc(p.author)+'" placeholder="来访的朋友"></label></div>'+
       '<label class="post-body">想说的话 <span id="count"></span><textarea id="postText" maxlength="80" rows="2">'+esc(p.body)+'</textarea></label>'+
-      '<p class="small">只寄到小屋的红信箱，保存在当前浏览器里。</p>'+
+      options+'<p class="small">只寄到小屋的红信箱，保存在当前浏览器里。</p>'+
       actions(saveButton('保存图片'),btn('deliver',icon('send',18)+'投进信箱','pill','disabled data-needs-photo')),
       {sub:(sending?'云上邮局':'回声屿邮递')+'  /  手写明信片',cls:'post-office',back:'camera'});
     function change(){
@@ -187,6 +192,9 @@
       E.save();
     }
     for(const id of ['postName','postText','postTo'])$(id).addEventListener('input',change);
+    if($('postStamp'))$('postStamp').addEventListener('change',ev=>{
+      s.activeStamp=ev.target.value;E.applySticker(p,s.activeStamp);E.save();if(focusCard)focusCard();
+    });
     $('count').textContent=p.body.length+' / 80';
     preview(p,true);
   }

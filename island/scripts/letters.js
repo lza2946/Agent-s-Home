@@ -66,7 +66,7 @@
       ['欢迎来我家。我住在书桌上，出门就靠你把我装进口袋。','想先去哪儿？你也可以点点画里发光的地方。'];
     speak(title,lines,[
       s.scene==='home'?['about','这座岛是怎么来的？']:['go:home','去你住的小屋'],
-      ['explore','附近有什么？'],['journal','听听回声灯的故事'],['nickname',s.name?'换个称呼':'你可以叫我……']
+      ['residents','翻开住户名册'],['explore','附近有什么？'],['journal','听听回声灯的故事'],['nickname',s.name?'换个称呼':'你可以叫我……']
     ]);
   }
   function name(){
