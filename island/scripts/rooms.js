@@ -54,7 +54,7 @@
       if (validSpot(spec.spots?.[key])) spots[key] = spec.spots[key].slice();
     }
     const portrait = E.pic(spec.portrait) ? spec.portrait : art ? logo : 'mail';
-    const picture = /^[a-zA-Z0-9_-]+\.(png|jpe?g|webp)$/i.test(spec.picture || '')
+    const picture = /^[a-zA-Z0-9_-]+\.(png|jpe?g|webp|svg)$/i.test(spec.picture || '')
       ? 'residents/' + id + '/' + spec.picture
       : E.source(favorite, 'dusk');
     houses.set(id, {
