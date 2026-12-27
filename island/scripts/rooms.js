@@ -128,7 +128,7 @@
           'register-row spare'
         ) +
         '</div>' +
-        actions(btn('stamps', '邮票册 · ' + owned().length, 'link'), goBtn('home', '回客厅')),
+        actions('<a class="pill" href="salon/index.html" target="_blank" rel="noopener">客厅夜谈 ↗</a>', btn('stamps', '邮票册 · ' + owned().length, 'link'), goBtn('home', '回客厅')),
       { sub: '茶几上的书   /   ' + houses.size + ' 位住户', cls: 'room-index' }
     );
   }

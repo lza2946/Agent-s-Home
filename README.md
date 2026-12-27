@@ -6,6 +6,8 @@
 
 ![回声屿的前院。沿着石板路走是家，海湾对面亮着灯塔。](workshop/porch.webp)
 
+想和 AI 住户一起聊天？按 `R` 打开名册里的「客厅夜谈」。Windows 用户可以双击 `排练.cmd` 先看一场离线排练，或按[夜谈指南](salon/README.md)配置真实模型。这个可选功能需要 Node.js 22.13 或更高版本。
+
 ## 第一次上岛
 
 [下载整个小岛](https://github.com/lza2946/Agent-s-Home/archive/refs/heads/main.zip)，解压后双击根目录的 [index.html](index.html)。推荐用 Chrome 或 Edge。保留旁边的 `island` 和 `residents` 文件夹。无需安装依赖、启动服务或联网。
