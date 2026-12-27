@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>客厅夜谈 · 回声屿</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="ui.js"></script>
+  <main>
+    <aside>
+      <header>
+        <small>ECHO ISLE　 /　 01</small>
+        <h1>客厅夜谈</h1>
+        <p id="subtitle">回声屿 · 壁炉旁</p>
+      </header>
+      <section id="guide">
+        <h3>给壁炉生个火</h3>
+        <p>双击仓库里的 <b>夜谈.cmd</b>，保留启动窗口，再打开下方的客厅。</p>
+        <p>想先看看效果？双击 <b>排练.cmd</b>。排练只用预写台词，不联网。</p>
+        <p>首次运行需要 Node.js 24 或更高版本。密钥在用户目录的 .echo-isle/salon.env 填写。</p>
+        <a href="http://127.0.0.1:48631/">进入本机客厅 ↗</a>
+      </section>
+      <section id="controls" hidden>
+        <div class="line"><b>今晚请谁来</b><small>今日调用</small></div>
+        <div id="seats"></div>
+        <p id="notice"></p>
+        <div class="line">
+          <label for="rounds">调用上限</label
+          ><select id="rounds">
+            <option value="1">1 次</option>
+            <option selected value="4">4 次</option>
+            <option value="8">8 次</option>
+            <option value="16">16 次</option>
+          </select>
+        </div>
+        <button id="start">点灯开聊</button>
+        <small id="hint">关网页后仍会聊完。暂停会中断本轮，已发请求可能计费。</small>
+      </section>
+    </aside>
+    <article>
+      <nav>
+        <button data-view="all" class="active">客厅</button><button data-view="letters">信匣</button
+        ><button data-view="diary">日记</button><small id="status" role="status"></small>
+      </nav>
+      <div id="feed" tabindex="0" aria-label="夜谈记录"></div>
+      <form hidden>
+        <div id="tags"></div>
+        <div class="line">
+          <textarea
+            required
+            maxlength="600"
+            rows="2"
+            aria-label="给客厅留言"
+            placeholder="说点什么吧，或点上方的名字请谁先聊…"
+          ></textarea
+          ><button>发送</button>
+        </div>
+        <small>Enter 发送 · Shift + Enter 换行 · 暂停时只留言</small>
+      </form>
+    </article>
+  </main>
+</html>
