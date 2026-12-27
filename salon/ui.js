@@ -1,6 +1,16 @@
 const $ = (s) => document.querySelector(s);
 const node = (type, text, cls = '') =>
   Object.assign(document.createElement(type), { textContent: text, className: cls });
+const marks = { GPT: 'P', Grok: 'X', Gemini: 'G', DeepSeek: 'D' };
+function face(name) {
+  if (name === 'Grok') {
+    const img = node('img', '', 'face');
+    img.src = 'residents/grok/portrait.jpg';
+    img.alt = '';
+    return img;
+  }
+  return node('i', marks[name] || name[0]);
+}
 let view = 'all',
   state,
   prev = '',
@@ -40,9 +50,9 @@ function render(data) {
       };
       row.append(
         check,
-        node('i', { GPT: 'P', Grok: 'X', Gemini: 'G', DeepSeek: 'D' }[s.name]),
+        face(s.name),
         node('b', s.name),
-        node('small', !s.ready ? '未填 Key' : s.used + ' / ' + s.limit),
+        node('small', !s.ready ? (s.name === 'GPT' ? '未找到 CLI' : '未填 Key') : s.used + ' / ' + s.limit),
       );
       $('#seats').append(row);
       if (s.error) $('#seats').append(node('small', s.name + ' · ' + s.error, 'error'));
@@ -72,11 +82,9 @@ function render(data) {
       hour: '2-digit',
       minute: '2-digit',
     });
-    item.append(
-      node('b', m.who + (view === 'letters' ? ' → ' + m.dest : '')),
-      node('small', time),
-      node('p', m.body),
-    );
+    const who = node('b', m.who + (view === 'letters' ? ' → ' + m.dest : ''));
+    if (m.who === 'Grok') who.prepend(face('Grok'));
+    item.append(who, node('small', time), node('p', m.body));
     feed.append(item);
   }
   if (!feed.childElementCount) {
@@ -147,7 +155,7 @@ $('textarea').onkeydown = (e) => {
     $('form').requestSubmit();
   }
 };
-if (location.hostname === '127.0.0.1' && ['48631', '48632'].includes(location.port)) {
+if (['127.0.0.1', 'localhost'].includes(location.hostname) && ['48631', '48632'].includes(location.port)) {
   sync();
   setInterval(() => sync(), 1500);
 }

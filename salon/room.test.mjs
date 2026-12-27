@@ -67,6 +67,29 @@ test('暂停后丢弃迟到的回复', async (t) => {
   assert.equal(r.state().log.length, 0);
   assert.equal(r.state().left, 0);
 });
+test('排练时每位居民说自己的话，并回应岛主', async (t) => {
+  const r = room(':memory:', { demo: true, delay: 1, ready });
+  t.after(() => r.close());
+  r.action({ op: 'send', text: '@Grok 你看见船了吗' });
+  r.action(start);
+  await finish(r);
+  const said = Object.fromEntries(
+    r
+      .state()
+      .log.filter((m) => m.dest === 'all' && m.who !== '岛主' && m.who !== '岛讯')
+      .map((m) => [m.who, m.body]),
+  );
+  assert.match(said.Grok, /听见了「@Grok 你看见船了吗」/);
+  assert.match(said.Grok, /斗篷|灯塔|潮声|邮袋/);
+  assert.match(said.GPT, /键帽|印刷室|逗号/);
+  assert.doesNotMatch(said.GPT, /听见了/);
+  assert.match(said.Gemini, /花房|星图|望远镜/);
+  assert.match(said.DeepSeek, /壁炉|潮线|地名/);
+  assert.equal(new Set(Object.values(said)).size, 4);
+  assert.ok(r.state().log.some((m) => m.dest === 'diary' && m.who === 'Grok'));
+  const notes = r.state().log.filter((m) => m.dest !== 'all' && m.dest !== 'diary' && m.dest !== 'memory');
+  if (notes.length > 1) assert.equal(new Set(notes.map((m) => m.body)).size, notes.length);
+});
 test('失败不重试，额度到顶不再调用', async (t) => {
   const r = room(':memory:', {
     ready,

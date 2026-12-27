@@ -77,13 +77,26 @@ input {
   width: 16px;
   height: 16px;
 }
-i {
+i,
+.face {
   background: var(--ink);
   color: white;
   border-radius: 9px;
   width: 30px;
+  height: 30px;
   text-align: center;
   font: bold 18px/30px Georgia;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.msg b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.msg .face {
+  width: 22px;
+  height: 22px;
 }
 .GPT {
   --ink: #326c5b;
@@ -127,6 +140,9 @@ a {
   display: block;
   background: #285951;
   color: white;
+}
+#guide a + a {
+  margin-top: 10px;
 }
 #start {
   width: 100%;
@@ -205,15 +221,20 @@ textarea {
     border-radius: 0;
   }
   header {
-    padding: 14px 20px;
+    min-height: 92px;
+    padding: 18px 20px 14px;
+    background-position: center 40%;
   }
   h1 {
     margin: 0;
     font-size: 24px;
   }
-  header small,
-  header p {
+  header small {
     display: none;
+  }
+  header p {
+    margin: 2px 0 0;
+    font-size: 12px;
   }
   section,
   nav,
@@ -230,7 +251,8 @@ textarea {
     padding: 4px;
     font-size: 13px;
   }
-  i {
+  i,
+  .face {
     display: none;
   }
   article {

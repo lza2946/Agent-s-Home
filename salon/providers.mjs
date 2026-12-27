@@ -7,6 +7,15 @@ const env = process.env;
 const win = process.platform === 'win32';
 const npmCLI = join(env.APPDATA || '', 'npm/node_modules/@openai/codex/bin/codex.js');
 const cli = env.CODEX_BIN || (win && existsSync(npmCLI) ? npmCLI : win ? 'codex.exe' : 'codex');
+function hasCodex() {
+  if (env.USE_CODEX === '0') return false;
+  if (env.CODEX_BIN) return existsSync(env.CODEX_BIN) || !/[\\/]/.test(env.CODEX_BIN);
+  if (win && existsSync(npmCLI)) return true;
+  const names = win ? ['codex.exe', 'codex.cmd', 'codex'] : ['codex'];
+  return (env.PATH || '')
+    .split(win ? ';' : ':')
+    .some((dir) => names.some((name) => dir && existsSync(join(dir, name))));
+}
 
 async function codex(prompt, signal) {
   const cwd = mkdtempSync(join(tmpdir(), 'echo-'));
@@ -78,7 +87,7 @@ const routes = {
   ],
 };
 export const available = {
-  GPT: env.USE_CODEX !== '0',
+  GPT: hasCodex(),
   ...Object.fromEntries(Object.entries(routes).map(([name, [, key]]) => [name, !!key])),
 };
 
