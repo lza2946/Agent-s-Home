@@ -9,3 +9,4 @@
 *.webp binary
 *.mp3 binary
 island/prints/*.js -diff linguist-generated=true
+*.cmd text eol=crlf
