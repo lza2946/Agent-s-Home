@@ -1,0 +1,11 @@
+* text=auto
+*.html text eol=lf
+*.md text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.cjs text eol=lf
+*.svg text eol=lf
+*.png binary
+*.webp binary
+*.mp3 binary
+island/prints/*.js -diff linguist-generated=true

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=yes">
+  <meta name="theme-color" content="#112840">
+  <meta name="description" content="在回声屿，住在小电脑里的 Codex 给你留了一盏灯。沿着海风走，把岛上的三种回声带回家。">
+  <title>回声屿 · Codex 的家</title>
+  <link rel="icon" href="island/shell.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="island/scenes/garden.png">
+  <link rel="stylesheet" href="island/style/world.css">
+  <link rel="stylesheet" href="island/style/pages.css">
+  <link rel="stylesheet" href="island/style/puzzles.css">
+  <script defer src="island/scripts/pixels.js"></script>
+  <script defer src="island/scripts/isle.js"></script>
+  <script defer src="island/scripts/weather.js"></script>
+  <script defer src="island/scripts/letters.js"></script>
+  <script defer src="island/scripts/atlas.js"></script>
+  <script defer src="island/scripts/puzzles.js"></script>
+  <script defer src="island/scripts/camera.js"></script>
+  <script defer src="island/scripts/main.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="回声屿，互动小岛">
+    <div id="backdrop" aria-hidden="true"></div>
+    <section id="stage" aria-label="岛上风景">
+      <div id="world">
+        <img id="landscape" src="island/scenes/garden.png" draggable="false" alt="回声屿上，红瓦小屋立在长满鲜花的海崖上。">
+        <canvas id="breeze" width="1672" height="941" aria-hidden="true"></canvas>
+        <div id="points"></div>
+      </div>
+    </section>
+    <div id="curtain" aria-hidden="true"></div>
+    <div class="edge-shade" aria-hidden="true"></div>
+    <header class="hud">
+      <button class="brand" type="button" data-do="about" aria-label="回声屿，关于这座岛" data-tip="关于回声屿">
+        <span id="wordmark"></span>
+        <span class="roman">ECHO ISLE</span>
+      </button>
+      <nav id="toggles" aria-label="岛上时光与设置">
+        <button type="button" class="tile phase" data-do="time" id="time" aria-label="切换时光"></button>
+        <button type="button" class="tile round" data-do="sound" id="sound" aria-label="开启声音"></button>
+        <button type="button" class="tile round" data-do="expand" id="expand" aria-label="全屏"></button>
+        <button type="button" class="tile round" data-do="settings" id="settings" aria-label="设置与帮助" data-tip="设置与帮助"></button>
+      </nav>
+    </header>
+    <div class="hud" id="sides"></div>
+    <div class="hud" id="panning" aria-hidden="true"><span></span></div>
+    <footer class="hud">
+      <button type="button" id="companion" class="tile" data-do="talk" aria-label="和 Codex 说话">
+        <span class="avatar" aria-hidden="true"></span>
+        <span class="quip"><span id="speaker">Codex</span><span id="phrase">门没锁，进来坐坐吧。</span></span>
+        <span class="next" aria-hidden="true"></span>
+      </button>
+      <nav id="dock" class="tile" aria-label="随身物品"></nav>
+    </footer>
+    <button id="showHud" data-do="view" class="tile" type="button" hidden>返回探索</button>
+    <span id="place-title" role="status" class="sr"></span>
+    <div id="splash" hidden aria-hidden="true"></div>
+  </main>
+  <dialog id="panel" aria-labelledby="panelTitle" tabindex="-1"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="effects" aria-hidden="true"></div>
+  <noscript>请在浏览器里开启 JavaScript，再来回声屿坐坐。</noscript>
+</body>
+</html>

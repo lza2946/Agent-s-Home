@@ -1,0 +1,20 @@
+# Browser runs and downloaded saves
+/.playwright-cli/
+/.playwright/
+/output/
+/test-results/
+/playwright-report/
+/回声屿-*.json
+/回声屿-*.png
+
+# Private work files and local tooling
+/workshop/originals/
+*.dat
+*.wav
+*.log
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
