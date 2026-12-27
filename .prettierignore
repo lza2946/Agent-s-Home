@@ -1,0 +1,5 @@
+# Generated offline prints and local verification artifacts
+island/prints/
+workshop/originals/
+output/
+.playwright-cli/
