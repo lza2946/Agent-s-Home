@@ -1,0 +1,626 @@
+/* Gemini「浮星棱镜室」专属样式 — 仅作用于 .gemini-* 与 .guestroom.gemini-room */
+
+.guestroom.gemini-room .room-view {
+  overflow: hidden;
+  cursor: crosshair;
+}
+.guestroom.gemini-room .room-view .little-point,
+.guestroom.gemini-room .room-back {
+  z-index: 2;
+}
+.gemini-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.gemini-point .spark {
+  filter: drop-shadow(0 0 6px #89d9f3) drop-shadow(0 0 11px #ffd64e99) drop-shadow(0 2px 2px #0c0d16);
+}
+.gemini-point .spark::before,
+.gemini-point .spark::after {
+  background: linear-gradient(135deg, #fffde0, #89d9f3);
+}
+.gemini-point .tag {
+  border-color: #89d9f3a6;
+}
+.gemini-shortcut {
+  border-color: #89d9f38a;
+  color: #e9fbff;
+}
+.gemini-shortcut:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.gemini-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #a9e7f8;
+  letter-spacing: 0.04em;
+  margin-top: 6px;
+}
+.gemini-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #89d9f3;
+  box-shadow: 0 0 8px #89d9f3;
+  flex-shrink: 0;
+}
+
+/* 房间内对话头像（使用 1:1 像素风肖像） */
+.gemini-talk-face {
+  padding: 0;
+  overflow: hidden;
+  border-color: #89d9f399;
+}
+.gemini-talk-face img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+}
+
+/* 星语签 */
+.gemini-fortune-card {
+  position: relative;
+  text-align: center;
+  padding: 24px 20px 20px;
+  border-radius: 14px;
+  border: 1.5px solid #ffd64e9e;
+  background:
+    radial-gradient(ellipse at 50% 0%, #89d9f326, transparent 60%),
+    linear-gradient(155deg, #10203d, #192d50 55%, #23254b);
+  box-shadow: inset 0 0 0 3px #0c172e88;
+}
+.gemini-fortune-card::before {
+  content: '✦';
+  display: block;
+  font-size: 26px;
+  color: var(--gold);
+  text-shadow: 0 0 12px #89d9f388;
+  margin-bottom: 10px;
+}
+.gemini-fortune-card blockquote {
+  margin: 0;
+  font-family: 'STZhongsong', 'Songti SC', 'STKaiti', serif;
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--cream);
+}
+.gemini-fortune-card footer {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #a9e7f8;
+  letter-spacing: 0.08em;
+}
+
+/* 三棱镜分光台 */
+.gemini-prism-dialog {
+  width: min(650px, calc(100vw - 28px));
+}
+.gemini-prism-stage {
+  position: relative;
+  border-radius: 14px;
+  border: 1.5px solid #89d9f385;
+  overflow: hidden;
+  background: linear-gradient(160deg, #091227, #132042 60%, #1d1e3e);
+  box-shadow: inset 0 4px 16px #040916b8;
+}
+.gemini-prism-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 240;
+}
+.gemini-meter {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gemini-meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--faint);
+}
+.gemini-meter-head strong {
+  color: var(--gold);
+  font-family: var(--mono);
+}
+.gemini-meter-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #0a172f;
+  border: 1px solid #96c7ea47;
+  overflow: hidden;
+}
+.gemini-meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #89d9f3, #ffd64e);
+  transition: width 0.2s ease;
+}
+.gemini-sliders {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--sep);
+  background: var(--fill);
+}
+.gemini-slider-row {
+  display: grid;
+  grid-template-columns: 5.5em 1fr 2.6em;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.gemini-slider-row label {
+  color: var(--cream);
+  font-weight: 500;
+}
+.gemini-slider-row output {
+  text-align: right;
+  font-family: var(--mono);
+  color: var(--gold);
+  font-size: 13px;
+}
+/* 现代原生 range slider 样式（WebKit 与 Firefox 独立块） */
+.gemini-range {
+  --slider-track-size: 0.45rem;
+  --slider-thumb-size: 1.2rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #2c4367;
+  --slider-fill-color: #89d9f3;
+  --slider-thumb-color: #fffde0;
+  --slider-direction: to right;
+  --attr-min: 0;
+  --attr-max: 100;
+  --control-value: 50;
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  block-size: 2.2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@supports not (opacity: progress(1, 0, 100)) {
+  .gemini-range {
+    --slider-progress: calc(
+      (var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%
+    );
+  }
+}
+.gemini-range.is-warm {
+  --slider-fill-color: #ffd64e;
+}
+.gemini-range.is-prism {
+  --slider-fill-color: #cb83cd;
+}
+.gemini-range:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.gemini-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+.gemini-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid #242539;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 0 8px var(--slider-fill-color);
+}
+.gemini-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+.gemini-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+.gemini-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #242539;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 0 8px var(--slider-fill-color);
+}
+
+.gemini-recipes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin-top: 14px;
+}
+.gemini-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid #96c7ea38;
+  background: #0d1f3a;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.gemini-badge:hover {
+  border-color: var(--gold);
+}
+.gemini-badge.unlocked {
+  border-color: #ffd64e88;
+  background: #172d4e;
+}
+.gemini-badge.active {
+  border-color: var(--mint);
+  box-shadow: inset 0 0 0 1px #82e4ca66;
+}
+.gemini-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1.5px solid #fffde099;
+  flex-shrink: 0;
+}
+.gemini-badge.locked .gemini-swatch {
+  filter: grayscale(0.85) brightness(0.55);
+}
+.gemini-badge span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.gemini-badge b {
+  font-size: 14px;
+  line-height: 1.35;
+}
+.gemini-badge small {
+  font-size: 12px;
+  color: var(--faint);
+}
+.gemini-bookmark-box {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed #ffd64e7a;
+  background: #0a162b;
+  text-align: center;
+}
+.gemini-bookmark-box canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px #02081680;
+}
+.gemini-hint-note {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #bde9f8;
+  min-height: 1.6em;
+}
+
+/* 黄铜星轨琴 */
+.gemini-orrery-dialog {
+  width: min(560px, calc(100vw - 28px));
+}
+.gemini-orrery {
+  position: relative;
+  width: min(350px, 100%);
+  aspect-ratio: 1;
+  margin: 4px auto 12px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #2b3f66 0%, #101f3d 48%, #0a1428 100%);
+  border: 2px solid #d7aa5e;
+  box-shadow:
+    inset 0 0 0 5px #0c172c,
+    inset 0 0 0 6px #d7aa5e59,
+    0 8px 26px #040917a8;
+}
+.gemini-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed #ffd64e66;
+  pointer-events: none;
+}
+.gemini-ring.outer {
+  width: 78%;
+  height: 78%;
+}
+.gemini-ring.inner {
+  width: 48%;
+  height: 48%;
+  border-color: #89d9f366;
+}
+.gemini-orrery-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #89d9f336, #142748);
+  border: 1.5px solid #ffd64e9e;
+  color: var(--cream);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  line-height: 1.3;
+}
+.gemini-beat-hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 44%;
+  transform-origin: bottom center;
+  transform: translate(-50%, -100%) rotate(calc(var(--beat, 0) * 45deg));
+  background: linear-gradient(to top, #ffd64e22, #89d9f3dd);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.gemini-orrery.playing .gemini-beat-hand {
+  opacity: 1;
+}
+.gemini-node {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid #9cc2e36e;
+  background: #10213f;
+  color: #b5cde3;
+  font: 600 10px/1 var(--mono);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.14s ease,
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+.gemini-node:hover {
+  border-color: var(--cream);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+.gemini-node.on.outer {
+  background: radial-gradient(circle, #fffde0, #ffd64e);
+  border-color: #fffde0;
+  color: #242539;
+  box-shadow: 0 0 12px #ffd64ea8;
+}
+.gemini-node.on.inner {
+  background: radial-gradient(circle, #fffde0, #89d9f3);
+  border-color: #fffde0;
+  color: #162944;
+  box-shadow: 0 0 12px #89d9f3a8;
+}
+.gemini-node.now {
+  outline: 2.5px solid #fffde0;
+  outline-offset: 2px;
+  transform: translate(-50%, -50%) scale(1.18);
+}
+.gemini-presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.gemini-presets .chip {
+  min-height: 36px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+/* 心事浮灯瓶 */
+.gemini-jar-dialog {
+  width: min(560px, calc(100vw - 28px));
+}
+.gemini-jar-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 12px;
+}
+.gemini-jar {
+  position: relative;
+  width: min(300px, 100%);
+  height: 214px;
+  border-radius: 42% 42% 24% 24% / 20% 20% 16% 16%;
+  border: 2.5px solid #a8e6f89e;
+  background:
+    radial-gradient(ellipse at 25% 22%, #ffffff26, transparent 34%),
+    radial-gradient(ellipse at 50% 88%, #ffd64e24, transparent 58%),
+    linear-gradient(175deg, #102447, #0c1934 72%, #19294b);
+  box-shadow:
+    inset 0 0 24px #89d9f32e,
+    0 10px 24px #0409178c;
+  overflow: hidden;
+}
+.gemini-jar::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 96px;
+  height: 20px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #e1a961, #9b6533);
+  border: 1.5px solid #ffe9b6b0;
+}
+.gemini-jar-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: var(--faint);
+  padding: 20px;
+  text-align: center;
+}
+.gemini-wish-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--star-color, #89d9f3);
+  text-shadow: 0 0 10px var(--star-color, #89d9f3);
+  border-radius: 50%;
+  transition: transform 0.16s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gemini-wish-star {
+    animation: geminiFloat 3.6s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+  }
+}
+.gemini-wish-star:hover,
+.gemini-wish-star.selected {
+  transform: translate(-50%, -50%) scale(1.28);
+  background: #ffffff1f;
+  outline: 1.5px solid #fffde0a8;
+}
+@keyframes geminiFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+.gemini-wish-note {
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px dashed #ffd64e7a;
+  background: #0d1d38;
+  margin-bottom: 14px;
+}
+.gemini-wish-note p {
+  font-size: 15px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.gemini-wish-note-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.gemini-wish-note-foot small {
+  font-size: 12px;
+  color: var(--faint);
+}
+.gemini-wish-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sep);
+}
+.gemini-color-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gemini-color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--fill);
+  font-size: 13px;
+}
+.gemini-color-chip i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--pick-color);
+  display: inline-block;
+}
+.gemini-color-chip[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #1c3255;
+}
+
+@media (max-width: 680px) {
+  .gemini-recipes {
+    grid-template-columns: 1fr;
+  }
+  .gemini-slider-row {
+    grid-template-columns: 4.6em 1fr 2.4em;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .gemini-node {
+    width: 30px;
+    height: 30px;
+    font-size: 9px;
+  }
+  .gemini-orrery {
+    width: min(296px, 100%);
+  }
+  .gemini-shortcut {
+    padding: 7px 10px;
+    font-size: 13px;
+    min-height: 38px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .guestroom.gemini-room .gemini-point .tag {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+}
