@@ -34,6 +34,11 @@
   border-color: var(--gold);
   color: var(--gold);
 }
+.guestroom.gemini-room .guest-buttons {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
 .gemini-status-pill {
   display: inline-flex;
   align-items: center;
@@ -595,7 +600,102 @@
   background: #1c3255;
 }
 
+/* 给室友们的纸条（邻里回声簿） */
+.gemini-neighbors-dialog {
+  width: min(760px, calc(100vw - 28px));
+}
+.gemini-letter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+.gemini-letter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px 11px;
+  border-radius: 12px;
+  border: 1px solid #96c7ea3d;
+  border-left: 3.5px solid var(--note-accent, #89d9f3);
+  background: linear-gradient(155deg, #10213d, #0d1a31);
+}
+.gemini-letter-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gemini-letter-head b {
+  font-size: 15px;
+  color: var(--cream);
+}
+.gemini-letter-head small {
+  font-size: 12px;
+  color: var(--faint);
+}
+.gemini-letter-topic {
+  align-self: flex-start;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #89d9f34a;
+  background: #172d4d;
+  color: #bde9f8;
+}
+.gemini-letter-card p {
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #e9f2fb;
+  flex: 1;
+}
+.gemini-letter-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+  border-top: 1px dashed #96c7ea2b;
+}
+.gemini-visit-link {
+  font-size: 13px;
+  padding: 2px 0;
+}
+.gemini-salon-invite {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #ffd64e7a;
+  background:
+    radial-gradient(ellipse at 0% 50%, #89d9f322, transparent 58%),
+    linear-gradient(145deg, #152949, #1d2547);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.gemini-salon-invite b {
+  display: block;
+  font-size: 14.5px;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.gemini-salon-invite p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--faint);
+}
+.gemini-salon-invite .pill {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
 @media (max-width: 680px) {
+  .gemini-letter-grid {
+    grid-template-columns: 1fr;
+  }
+  .gemini-salon-invite {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .gemini-recipes {
     grid-template-columns: 1fr;
   }

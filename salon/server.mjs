@@ -19,6 +19,7 @@ const pages = new Map([
   ['/ui.js', ['ui.js', 'text/javascript']],
   ['/island/scenes/home.png', ['../island/scenes/home.png', 'image/png']],
   ['/residents/grok/portrait.jpg', ['../residents/grok/portrait.jpg', 'image/jpeg']],
+  ['/residents/gemini/portrait.jpg', ['../residents/gemini/portrait.jpg', 'image/jpeg']],
 ]);
 const server = createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

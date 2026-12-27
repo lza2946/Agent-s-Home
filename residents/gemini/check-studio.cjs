@@ -300,6 +300,7 @@ function main() {
   }
   ensure(roomView.children.some((c) => c.tagName === 'CANVAS' && c.className === 'gemini-canvas'), '缺少实时画布 gemini-canvas');
   ensure(guestButtons.children.some((c) => (c.outerHTML || '').includes('geminiPrism')), '缺少快捷按钮 棱镜台');
+  ensure(guestButtons.children.some((c) => (c.outerHTML || '').includes('geminiNeighbors')), '缺少快捷按钮 邻里纸条');
   ensure(rafs.size >= 1, '非安静模式下应启动房间 RAF');
 
   // 2. 打开其他住户房间验证零污染与 beforeClose 清理
@@ -360,6 +361,15 @@ function main() {
   ensure(S.getState().fortuneIdx === 1, '星语签翻页失败');
   E.run('geminiJar');
   ensure(panel.innerHTML.includes('心事浮灯瓶'), '浮灯瓶弹窗异常');
+  E.run('geminiNeighbors');
+  ensure(panel.innerHTML.includes('给室友们的纸条'), '邻里纸条弹窗异常');
+  ensure(Array.isArray(S.NEIGHBOR_NOTES) && S.NEIGHBOR_NOTES.length === 8, '邻里纸条数量应为 8');
+  for (const id of ['codex', 'aki-l', 'mori', 'nagi', 'grok', 'lumen', 'brine', 'quill']) {
+    const note = S.NEIGHBOR_NOTES.find((n) => n.id === id);
+    ensure(note && note.message.trim().length > 10, '缺少或过短的室友留言 ' + id);
+    ensure(panel.innerHTML.includes('data-do="room:' + id + '"'), '邻里纸条缺少串门按钮 ' + id);
+  }
+  ensure(panel.innerHTML.includes('href="salon/index.html"'), '邻里纸条缺少客厅夜谈入口');
 
   // 7. 独立存档重载往返校验
   const reloaded = boot(Object.fromEntries(storage.entries()));

@@ -2,10 +2,14 @@ const $ = (s) => document.querySelector(s);
 const node = (type, text, cls = '') =>
   Object.assign(document.createElement(type), { textContent: text, className: cls });
 const marks = { GPT: 'P', Grok: 'X', Gemini: 'G', DeepSeek: 'D' };
+const portraits = {
+  Grok: 'residents/grok/portrait.jpg',
+  Gemini: 'residents/gemini/portrait.jpg',
+};
 function face(name) {
-  if (name === 'Grok') {
+  if (portraits[name]) {
     const img = node('img', '', 'face');
-    img.src = 'residents/grok/portrait.jpg';
+    img.src = portraits[name];
     img.alt = '';
     return img;
   }
@@ -83,7 +87,7 @@ function render(data) {
       minute: '2-digit',
     });
     const who = node('b', m.who + (view === 'letters' ? ' → ' + m.dest : ''));
-    if (m.who === 'Grok') who.prepend(face('Grok'));
+    if (portraits[m.who]) who.prepend(face(m.who));
     item.append(who, node('small', time), node('p', m.body));
     feed.append(item);
   }
