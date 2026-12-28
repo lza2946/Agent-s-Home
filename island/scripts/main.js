@@ -288,6 +288,9 @@
       put('go:garden', '小屋前院', 225, 300, 210, 145, 'silent');
     }
     E.tidepath?.appendTreasureSpot?.(s.scene, put);
+    // The independent tide-radio chapter contributes one local hotspot, without replacing the original ones.
+    const tidePoint = E.tideRadioPoint?.(s.scene);
+    if (tidePoint) put(...tidePoint);
     const pet = E.catAt[s.scene];
     if (pet) put('cat', '摸摸逗号', pet[0], pet[1] - 48, 132, 111, 'silent', 40, 23);
     return entries;
@@ -326,7 +329,7 @@
           'style="' + pos + '" aria-label="' + esc(title) + '" data-x="' + x / 1672 + '"'
         );
       })
-      .join('');
+      .join('') + (E.tideRadioDecoration?.(s.scene) || '');
     sideLinks();
   }
   function speech() {
