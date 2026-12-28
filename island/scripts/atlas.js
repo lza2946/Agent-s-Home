@@ -44,13 +44,15 @@
       ['cove', 45, 72, 48, 67],
       ['tower', 82, 44, 83, 27],
       ['sky', 65, 22, 66, 22],
+      ['reef', 73, 76, 73, 72],
     ];
+    const reefOpen = !!E.tidepath?.unlocked?.();
     const screen = tags
       .map(([id, x, y, u, v]) => {
         const seen = s.visited.includes(id),
           current = id === s.scene,
-          locked = id === 'sky' && !s.beam;
-        const text = locked ? '云端来信' : E.places[id].name;
+          locked = (id === 'sky' && !s.beam) || (id === 'reef' && !reefOpen);
+        const text = id === 'sky' && !s.beam ? '云端来信' : id === 'reef' && !reefOpen ? '迷雾暗礁' : E.places[id].name;
         const ic = locked
           ? icon('lock', 16)
           : current
@@ -59,9 +61,9 @@
               ? '<i class="bead done"></i>'
               : '<i class="bead"></i>';
         return btn(
-          locked ? 'route' : 'go:' + id,
+          id === 'sky' && !s.beam ? 'route' : id === 'reef' && !reefOpen ? 'reefRoute' : 'go:' + id,
           '<span class="map-pin">' + ic + text + '</span>',
-          'map-target ' + (current ? 'current ' : '') + (locked ? 'locked' : ''),
+          'map-target ' + (id === 'reef' ? 'reef-pin ' : '') + (current ? 'current ' : '') + (locked ? 'locked' : ''),
           'style="--x:' +
             x +
             '%;--y:' +
@@ -77,14 +79,23 @@
         );
       })
       .join('');
+    const reefLine = reefOpen
+      ? '<svg class="map-reef-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M 47 72 Q 59 83 73 76 Q 79 62 82 46"/>' +
+        '</svg>'
+      : '';
+    const totalPlaces = Object.keys(E.places).length;
     const homeMarker = btn('go:home', icon('home', 18) + '回家', 'map-home');
     const action = btn('explore', icon('eye', 18) + '环顾四周', 'map-home');
     E.open(
       '回声屿航海图',
       '<div class="archipelago"><img src="island/scenes/chart.png" alt="花房、小屋、沙滩和对岸灯塔之间的航线。">' +
+        reefLine +
         '<div class="chart-heading"><strong>回声屿航海图</strong><span>' +
         s.visited.length +
-        ' / 7 &nbsp; 已到访</span></div><div class="map-anchors">' +
+        ' / ' +
+        totalPlaces +
+        ' &nbsp; 已到访</span></div><div class="map-anchors">' +
         screen +
         '</div></div>' +
         '<div class="map-foot"><span>' +
@@ -142,9 +153,15 @@
         '<div class="trio">' +
         items +
         '</div><h3>沿途的小事</h3><div class="group">' +
-        row('cats', '逗号的脚印', s.cats.length + ' / 7 处摸过它的脑袋', 'cat1') +
+        row('cats', '逗号的脚印', s.cats.length + ' / ' + Object.keys(E.places).length + ' 处摸过它的脑袋', 'cat1') +
         row('inbox', '岛上的信件', '已拆 ' + s.mail.length + ' 封 · 寄回 ' + s.sent.length + ' 张', 'mail') +
         row('stamps', '住户的邮票册', '已收藏 ' + E.stickers().length + ' 枚 · 去茶几旁拜访住户', 'book') +
+        (E.tidepath
+          ? row('hearthBook:map', '壁炉小册子 · 漂流藏宝图', E.tidepath.summary(), 'book') +
+            (E.tidepath.hasLens() && !E.tidepath.unlocked()
+              ? row('go:tower', '黄铜折光镜片', '带去望归灯塔，试试卡在透镜旁', 'star')
+              : '')
+          : '') +
         extras
           .filter(([flag]) => E.has(flag))
           .map(([, a, b, c, k]) => row(k, a, b, c))
@@ -155,25 +172,28 @@
     );
   }
   function cats() {
+    const total = Object.keys(E.places).length;
     E.open(
       '逗号的脚印',
       '<p class="leadtext">' +
-        (s.cats.length === 7
+        (s.cats.length >= total
           ? '每一个地方，它都愿意陪你再去一次。'
           : '每到一个新地方，找找橘猫，摸一摸它。') +
         '</p><div class="explore">' +
         Object.entries(E.places)
-          .map(([id, place]) =>
-            btn(
-              id === 'sky' && !s.beam ? 'route' : 'go:' + id,
+          .map(([id, place]) => {
+            const locked =
+              (id === 'sky' && !s.beam) || (id === 'reef' && !E.tidepath?.unlocked?.());
+            return btn(
+              id === 'sky' && !s.beam ? 'route' : id === 'reef' && !E.tidepath?.unlocked?.() ? 'reefRoute' : 'go:' + id,
               (s.cats.includes(id) ? icon('check', 18) : icon('pin', 17)) + place.name,
               'chip ' + (s.cats.includes(id) ? 'collected' : '')
-            )
-          )
+            );
+          })
           .join('') +
         '</div>' +
         actions(btn('bag', '放回背包', 'pill')),
-      { sub: '岛上足迹   ' + s.cats.length + ' / 7', back: 'bag' }
+      { sub: '岛上足迹   ' + s.cats.length + ' / ' + total, back: 'bag' }
     );
   }
   function item(i) {

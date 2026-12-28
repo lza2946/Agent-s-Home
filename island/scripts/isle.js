@@ -93,6 +93,11 @@
       center: 0.556,
       alt: '云间邮局旁游来一头驮着信件的星鲸，俯瞰云下，可以望见整座小岛。',
     },
+    reef: {
+      name: '退潮礁',
+      center: 0.58,
+      alt: '退潮后露出的青石小径通向海风木看台，风标挂着小铜铃，平滑的大礁石上刻着一枚小小的逗号。',
+    },
   };
   const scenes = Object.keys(E.places);
   const KEY = 'echo-isle.house.v1';
@@ -379,7 +384,9 @@
         dusk: music * (s.scene === 'sky' ? 0.82 : 0.57),
         shore:
           ambient *
-          { garden: 0.46, glass: 0.28, cove: 0.94, tower: 0.43, home: 0.13, attic: 0.12, sky: 0.04 }[s.scene],
+          { garden: 0.46, glass: 0.28, cove: 0.94, tower: 0.43, home: 0.13, attic: 0.12, sky: 0.04, reef: 0.96 }[
+            s.scene
+          ],
         hearth: indoor ? ambient * (s.scene === 'home' ? 0.74 : 0.37) : 0,
       };
       const enabled = s.sound && !document.hidden;

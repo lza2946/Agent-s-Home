@@ -237,13 +237,15 @@
       cove: '它刚才差点捞到自己的倒影。',
       tower: '逗号今天是见习守塔猫。',
       sky: '逗号第一次摸到了真正的云。',
+      reef: '它把尾巴垂在看台边，差点钓到一条反光的月影。',
     };
     E.close();
     E.paint();
-    if (s.cats.length === 7 && fresh) {
+    if (s.cats.length >= 7 && !E.has('pet') && fresh) {
       E.add('pet');
       E.toast('七处脚印集齐，逗号送了你一颗心。', 'heart', 4000);
-    } else E.toast(lines[s.scene] + (fresh ? '  ' + s.cats.length + ' / 7' : ''), 'heart', 3100);
+    } else
+      E.toast(lines[s.scene] + (fresh ? '  ' + s.cats.length + ' / ' + Object.keys(E.places).length : ''), 'heart', 3100);
   }
   function rest() {
     speak(

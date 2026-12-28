@@ -12,6 +12,7 @@
     glass: '今天种下一阵风。等花开了，送一枝给窗边的你。',
     tower: '海的那一头也能看见你的窗子。亮一下，我就知道你在。',
     sky: '从云上低头，能看见你给我留的那盏灯。我认得回家的路了。',
+    reef: '海水退下去的时候，把一条只给散步人的路留了出来。',
   };
   const when = (p) => (p.scene === 'sky' ? '星夜' : p.phase === 'sun' ? '清晨' : '黄昏');
   const place = (p) => E.places[p.scene].name;
@@ -176,7 +177,7 @@
           ? 'flower' + p.color
           : p.scene === 'attic'
             ? 'star'
-            : p.scene === 'cove'
+            : p.scene === 'cove' || p.scene === 'reef'
               ? 'shell'
               : p.scene === 'tower'
                 ? 'dusk'
@@ -300,7 +301,7 @@
       picture(p) +
         '<div class="photo-meta">' +
         local +
-        (old ? '' : btn('album', '相册 ' + s.stamps.length + '/7', 'link')) +
+        (old ? '' : btn('album', '相册 ' + s.stamps.length + '/' + Object.keys(E.places).length, 'link')) +
         capture +
         '</div>' +
         actions(saveButton('保存风景图'), btn('compose', icon('edit', 17) + '写明信片', 'pill')),

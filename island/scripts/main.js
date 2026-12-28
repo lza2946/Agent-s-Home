@@ -149,7 +149,7 @@
       ],
       cove: [
         ['garden', '前院'],
-        ['tower', '灯塔'],
+        E.tidepath?.unlocked?.() ? ['reef', '退潮礁'] : ['tower', '灯塔'],
       ],
       glass: [
         ['cove', '海湾'],
@@ -159,6 +159,10 @@
       sky: [
         ['tower', '灯塔'],
         ['home', '回家'],
+      ],
+      reef: [
+        ['cove', '海湾'],
+        ['tower', '灯塔'],
       ],
     }[s.scene];
     $('sides').innerHTML = pair
@@ -195,6 +199,8 @@
       put('fire', '烤火', 1330, 575, 206, 177, 'minor', 52, 42);
       put('books', '翻开藏书', 149, 345, 243, 331, '', 53, 40);
       put('residents', '住户名册', 828, 684, 155, 107, '', 42, 29);
+      put('sofaSeam', '沙发缝', 735, 525, 96, 72, E.tidepath && !E.tidepath.hasLens() ? 'minor' : 'silent', 50, 22);
+      put('hearthBook', '壁炉小册子', 1210, 568, 92, 86, 'minor', 50, 20);
       put('go:tower', '望归灯塔', 933, 424, 115, 124, 'silent');
     }
     if (s.scene === 'attic') {
@@ -233,9 +239,21 @@
       put('go:tower', '望归灯塔', 1280, 302, 146, 143, 'silent');
       put('pool', '潮池', 630, 739, 302, 162, 'minor', 60, 34);
       put('starfish', '小海星', 881, 726, 101, 73, 'silent');
+      if (E.tidepath?.unlocked?.()) put('go:reef', '退潮礁小径', 1020, 565, 160, 96, 'minor', 50, 24);
     }
     if (s.scene === 'tower') {
       put('lamp', s.beam ? '再上云端' : '点亮回声灯', 838, 303, 414, 408, 'lead', 50, 59);
+      put(
+        'prismLens',
+        E.tidepath?.unlocked?.() ? '折光镜片' : '神秘卡槽',
+        1040,
+        420,
+        116,
+        116,
+        E.tidepath?.hasLens?.() && !E.tidepath.unlocked() ? 'lead' : 'minor',
+        50,
+        24
+      );
       put('lamp', '拉杆', 1496, 675, 133, 191, '', 56, 7);
       put('log', '守塔日志', 1313, 704, 211, 124, 'minor', 48, 20);
       put('go:cove', '下塔乘船', 212, 727, 336, 194, '', 47, 21);
@@ -250,6 +268,26 @@
       put('go:tower', '去灯塔', 1509, 716, 133, 158, 'minor', 53, 9);
       put('flight', '纸飞机', 643, 415, 198, 157, 'minor', 45, 29);
     }
+    if (s.scene === 'reef') {
+      put('reefBench', '晃腿看台', 1050, 505, 380, 145, '', 50, 22);
+      put('reefVane', '海风风标', 1298, 365, 130, 165, '', 50, 16);
+      put(
+        'reefComma',
+        E.tidepath?.commaFound?.() ? '逗号石刻' : '奇怪的石刻',
+        462,
+        725,
+        230,
+        155,
+        E.tidepath?.commaFound?.() ? 'minor' : 'lead',
+        50,
+        14
+      );
+      put('hearthBook', '壁炉小册子', 1026, 378, 108, 118, 'minor', 50, 16);
+      put('go:cove', '回拾潮湾', 840, 815, 230, 110, 'minor', 50, 28);
+      put('go:tower', '望归灯塔', 1492, 315, 130, 120, 'silent');
+      put('go:garden', '小屋前院', 225, 300, 210, 145, 'silent');
+    }
+    E.tidepath?.appendTreasureSpot?.(s.scene, put);
     const pet = E.catAt[s.scene];
     if (pet) put('cat', '摸摸逗号', pet[0], pet[1] - 48, 132, 111, 'silent', 40, 23);
     return entries;
@@ -307,7 +345,12 @@
       cove: '听，海螺在重复浪花的声音。',
       tower: '这盏灯还在等三种回声。',
       sky: '抬头，它送了好远的一路信。',
+      reef: '海水刚退下去，石板还湿着。找找看那块光滑的大礁石？',
     }[s.scene];
+    if (s.scene === 'reef' && E.tidepath?.commaFound?.())
+      return '青金的光一扫过来，小逗号就亮一下。风标也挺好听的。';
+    if (s.scene === 'tower' && E.tidepath?.hasLens?.() && !E.tidepath.unlocked())
+      return '口袋里的折光镜片，好像刚好能卡在透镜底座旁边。';
     if (tall && s.scene === 'garden' && !s.visited.includes('home'))
       return '进来坐坐吧。左右滑动也能看风景。';
     if (s.scene === 'sky' && E.has('whale'))
@@ -398,6 +441,10 @@
     if (!Object.hasOwn(E.places, id)) return;
     if (id === 'sky' && !s.beam) {
       E.run('lamp');
+      return;
+    }
+    if (id === 'reef' && !E.tidepath?.unlocked?.()) {
+      E.run('reefRoute');
       return;
     }
     E.close();

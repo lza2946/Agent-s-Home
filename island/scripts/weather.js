@@ -17,6 +17,7 @@
     cove: [1030, 787, 3.13],
     tower: [582, 798, 3.37],
     sky: [650, 677, 2.88],
+    reef: [1065, 535, 2.7],
   });
   const coat = {
     k: '#381f2b',
@@ -174,7 +175,7 @@
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(-0.67);
-      const length = { home: 133, attic: 94, sky: 213, cove: 364, garden: 472 }[s.scene] || 180;
+      const length = { home: 133, attic: 94, sky: 213, cove: 364, garden: 472, reef: 240 }[s.scene] || 180;
       const l = ctx.createLinearGradient(0, 0, 0, -length);
       l.addColorStop(0, day() ? '#fff5a865' : '#fff5a8af');
       l.addColorStop(0.55, '#aaf3ef38');
@@ -184,6 +185,24 @@
       ctx.moveTo(-2, 0);
       ctx.lineTo(-length * 0.08, -length);
       ctx.lineTo(length * 0.08, -length);
+      ctx.lineTo(2, 0);
+      ctx.fill();
+      ctx.restore();
+    }
+    if (E.tidepath?.unlocked?.() && s.scene !== 'glass') {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(0.46);
+      const pLen = { home: 96, attic: 76, sky: 140, cove: 260, garden: 310, reef: 185 }[s.scene] || 140;
+      const pg = ctx.createLinearGradient(0, 0, 0, pLen);
+      pg.addColorStop(0, day() ? '#82e4ca48' : '#82e4ca98');
+      pg.addColorStop(0.6, '#ffe9b628');
+      pg.addColorStop(1, '#82e4ca00');
+      ctx.fillStyle = pg;
+      ctx.beginPath();
+      ctx.moveTo(-2, 0);
+      ctx.lineTo(-pLen * 0.07, pLen);
+      ctx.lineTo(pLen * 0.07, pLen);
       ctx.lineTo(2, 0);
       ctx.fill();
       ctx.restore();
@@ -403,6 +422,10 @@
       if (s.postedAt) {
         sprite('mail', 973, 597, 51);
       }
+      if (E.tidepath && !E.tidepath.hasLens()) {
+        shine(736, 540, 4 + q * 3, 0.55 + q * 0.35, '#82e4ca');
+      }
+      shine(1210, 560, 3 + q * 2, 0.45 + q * 0.3, '#ffe9b6');
       specks(t, 203, 242, 1159, 415, 56);
     }
     if (id === 'attic') {
@@ -480,6 +503,59 @@
       }
       beam(t, 1506, 674, 184);
       specks(t, 131, 346, 1143, 449, 51, true);
+    }
+    if (id === 'reef') {
+      if (night) {
+        sky(t, 30, 12, 1580, 220, 68);
+        meteor(t + 2, 1120, 24, 210);
+        glow(1026, 376, 86, '#ffae3e', 0.22 + 0.1 * q);
+        glow(1140, 740, 112, '#2bfff9', 0.14 + 0.12 * q);
+      } else {
+        gulls(t, 420, 135, 620);
+      }
+      water(t, 220, 430, 580, 150, 42);
+      water(t, 1020, 660, 440, 145, 36);
+      water(t, 1340, 390, 290, 140, 24);
+      beam(t, 1492, 286, 195);
+      // 周期扫向前景逗号石刻的青金折光与微芒
+      const sweep = max(0, cos(t * 0.65 - 0.8)) ** 3;
+      if (sweep > 0.08) {
+        ctx.save();
+        const sg = ctx.createLinearGradient(1492, 286, 468, 704);
+        sg.addColorStop(0, '#82e4ca66');
+        sg.addColorStop(0.65, '#ffe9b644');
+        sg.addColorStop(1, '#82e4ca22');
+        ctx.globalAlpha = sweep * (day() ? 0.24 : 0.62);
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.moveTo(1488, 282);
+        ctx.lineTo(506, 742);
+        ctx.lineTo(432, 668);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        glow(468, 704, 58, '#82e4ca', sweep * 0.52);
+        shine(468, 704, 8 + sweep * 8, sweep * 0.9, '#ffe9b6');
+      }
+      // 风铃微闪与随风向漂移的星尘
+      const windId = E.tidepath?.wind?.() || 'se';
+      const wDir = windId === 'nw' ? 1 : windId === 'calm' ? 0 : -1;
+      shine(1298, 365, 4 + p * 3, 0.5 + p * 0.35, '#ffe9b6');
+      ctx.save();
+      for (let i = 0; i < 36; i++) {
+        const [u, v, b, q0] = points[i];
+        const drift = wDir === 0 ? sin(t * 0.4 + q0) * 14 : ((t * (28 + b * 24) * wDir + u * W) % W + W) % W;
+        const px = wDir === 0 ? 120 + u * 1440 + drift : drift;
+        const py = 260 + v * 520 + sin(t * 0.7 + q0) * 18;
+        ctx.globalAlpha = (0.2 + 0.45 * max(0, sin(t * 1.1 + q0))) * (night ? 0.95 : 0.55);
+        square(px, py, 2 + b * 2, 2 + b * 2, i % 2 ? '#82e4ca' : '#fffde0');
+      }
+      ctx.restore();
+    }
+    const treasure = E.tidepath?.treasureSpot?.(id);
+    if (treasure) {
+      shine(treasure.x, treasure.y, 5 + q * 4, 0.58 + q * 0.35, '#82e4ca');
+      glow(treasure.x, treasure.y, 26 + q * 12, '#ffd64e', 0.24 + q * 0.14);
     }
     if (catAt[id]) cat(t, id);
   }
