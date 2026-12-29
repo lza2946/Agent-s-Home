@@ -557,6 +557,7 @@
       shine(treasure.x, treasure.y, 5 + q * 4, 0.58 + q * 0.35, '#82e4ca');
       glow(treasure.x, treasure.y, 26 + q * 12, '#ffd64e', 0.24 + q * 0.14);
     }
+    E.atmosphere?.draw?.(ctx, id, t, { day: day(), state: s, live: ctx.canvas === canvas });
     if (catAt[id]) cat(t, id);
   }
   let raf = 0,
