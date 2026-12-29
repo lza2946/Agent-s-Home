@@ -379,6 +379,8 @@
       water(t, 945, 542, 412, 123);
       water(t, 1441, 644, 165, 73, 17);
       beam(t, 1476, 442, 197);
+      const trains = s.railway?.cleared ?? s.trains;
+      if (Number.isInteger(trains)) E.rail?.garden?.(ctx, t, trains, night);
       specks(t, 59, 597, 1031, 281, 62, night);
       if (s.beam) shine(796, 59, 7 + q * 4, 0.86, '#ffdc66');
     }

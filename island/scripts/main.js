@@ -178,6 +178,7 @@
       entries.push({ command, title, x, y, width, height, kind, mx, my, sign });
     const main = (on) => (on ? 'lead' : '');
     if (s.scene === 'garden') {
+      if (E.rail) put('rail', '松针小铁道', 1138, 790, 185, 96, '', 20, 24);
       put('go:home', '进屋', 703, 614, 182, 265, 'lead', 50, 16, 'home');
       put('mailbox', '信箱', 990, 651, 126, 196, E.unread() ? 'post' : '', 50, 14);
       put('go:tower', '望归灯塔', 1476, 464, 195, 147, '', 50, 15);
@@ -590,5 +591,9 @@
   const initial = Object.hasOwn(E.places, first) && (first !== 'sky' || s.beam) ? first : s.scene;
   display(initial, s.phase, E.source(initial), false);
   if (first === 'map') E.run('map');
+  if (first === 'rail') E.run('rail');
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#rail' && !(E.dialog.open && E.dialog.classList.contains('rail-view'))) E.run('rail');
+  });
   if (!E.canSave) E.toast('浏览器关闭了本地存储，临走前可在设置里导出存档。');
 })();

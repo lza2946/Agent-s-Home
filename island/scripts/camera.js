@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const E = window.Echo,
-    { state: s, $, btn, esc, icon, pixel, actions } = E;
+    { state: s, $, btn, esc, icon, pixel, actions, goBtn } = E;
   const cache = new Map(),
     sources = new Map();
   const notes = {
@@ -27,11 +27,13 @@
       beam: s.beam,
       postedAt: s.postedAt,
       radio: E.has('radio'),
+      trains: s.railway?.cleared || 0,
     };
   }
   function remember(p) {
     const { scene, phase, at, color, garden, found, beam, postedAt, radio } = p;
-    s.shots[scene] = { scene, phase, at, color, garden, found: { ...found }, beam, postedAt, radio };
+    const trains = p.trains ?? null;
+    s.shots[scene] = { scene, phase, at, color, garden, found: { ...found }, beam, postedAt, radio, trains };
     E.add(scene, 'stamps');
     E.save();
   }
@@ -328,7 +330,7 @@
           .join('') +
         '</div>' +
         actions(btn('inbox', '信箱', 'link'), btn('camera', '现在拍一张', 'pill')),
-      { sub: '已经收藏   /   ' + s.stamps.length + ' · 7', cls: 'photo' }
+      { sub: '已经收藏   /   ' + s.stamps.length + ' · ' + Object.keys(E.places).length, cls: 'photo' }
     );
   }
   function compose(input) {

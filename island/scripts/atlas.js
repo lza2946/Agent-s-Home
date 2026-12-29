@@ -97,6 +97,7 @@
         totalPlaces +
         ' &nbsp; 已到访</span></div><div class="map-anchors">' +
         screen +
+        (E.rail?.mapLink?.() || '') +
         '</div></div>' +
         '<div class="map-foot"><span>' +
         icon('pin', 18) +
@@ -154,6 +155,7 @@
         items +
         '</div><h3>沿途的小事</h3><div class="group">' +
         row('cats', '逗号的脚印', s.cats.length + ' / ' + Object.keys(E.places).length + ' 处摸过它的脑袋', 'cat1') +
+        (E.rail ? row('railBook', '松针小铁道 · 车票夹', s.railway.cleared + ' / 5 段已通车', 'map') : '') +
         row('inbox', '岛上的信件', '已拆 ' + s.mail.length + ' 封 · 寄回 ' + s.sent.length + ' 张', 'mail') +
         row('stamps', '住户的邮票册', '已收藏 ' + E.stickers().length + ' 枚 · 去茶几旁拜访住户', 'book') +
         (E.tidepath

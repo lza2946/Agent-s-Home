@@ -126,6 +126,7 @@
     returnAddress: '',
     postedAt: 0,
     shots: {},
+    railway: E.rail?.restore(),
     gifts: [],
     activeStamp: '',
   }));
@@ -159,6 +160,7 @@
     s.scene = scenes.includes(obj.scene) && (s.beam || obj.scene !== 'sky') ? obj.scene : 'garden';
     if (!s.visited.includes(s.scene)) s.visited.push(s.scene);
     s.phase = obj.phase === 'sun' ? 'sun' : 'dusk';
+    s.railway = E.rail?.restore(obj.railway);
     s.name = validString(obj.name, 16).trim();
     s.color = int(obj.color, 0, 3);
     s.garden = s.found.flower ? 3 : int(obj.garden, 0, 2);
@@ -182,6 +184,7 @@
       beam: p.beam === true,
       postedAt: int(p.postedAt, 0, 4102444800000),
       radio: p.radio === true,
+      trains: int(p.trains, 0, 5, null),
       found: { flower: !!p.found?.flower, shell: !!p.found?.shell, star: !!p.found?.star },
     });
     s.stamps = s.stamps.filter((key) => obj.shots?.[key]?.scene === key);
