@@ -128,6 +128,7 @@
     shots: {},
     gifts: [],
     activeStamp: '',
+    tideRadio: { heard: [], relays: [], node: 'dock', tide: 0, steps: 0, lit: false, message: '' },
   }));
   const int = (v, a, b, otherwise = 0) => (Number.isInteger(v) && v >= a && v <= b ? v : otherwise);
   const validString = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
@@ -173,6 +174,20 @@
     const validId = (v) => typeof v === 'string' && /^[a-z][a-z0-9-]{0,35}$/.test(v);
     if (Array.isArray(obj.gifts)) s.gifts = [...new Set(obj.gifts.filter(validId))].slice(0, 1000);
     s.activeStamp = s.gifts.includes(obj.activeStamp) ? obj.activeStamp : '';
+    // The optional tide-radio adventure shares the v1 save, but old saves need no migration.
+    const radio = obj.tideRadio;
+    if (radio && typeof radio === 'object') {
+      s.tideRadio.heard = subset(radio.heard, ['glass', 'cove', 'attic']);
+      if (s.tideRadio.heard.length === 3) {
+        s.tideRadio.relays = subset(radio.relays, ['fog', 'buoy']);
+        s.tideRadio.node = ['dock', 'reed', 'reef', 'fog', 'buoy', 'lantern'].includes(radio.node) ? radio.node : 'dock';
+        s.tideRadio.tide = int(radio.tide, 0, 1);
+        s.tideRadio.steps = int(radio.steps, 0, 999);
+        s.tideRadio.lit = radio.lit === true && s.tideRadio.node === 'lantern' && s.tideRadio.relays.length === 2;
+        if (s.tideRadio.node === 'lantern' && !s.tideRadio.lit) s.tideRadio.node = 'dock';
+        if (s.tideRadio.lit) s.tideRadio.message = validString(radio.message, 48).trim();
+      }
+    }
     const moment = (p) => ({
       scene: p.scene,
       at: int(p.at, 0, 4102444800000),

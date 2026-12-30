@@ -106,7 +106,8 @@
         btn('residents', '住户名册', 'map-home') +
         action +
         homeMarker +
-        '</div>',
+        '</div>' +
+        (E.tideRadioMapLink ? E.tideRadioMapLink() : ''),
       { cls: 'atlas', noHead: true }
     );
   }
