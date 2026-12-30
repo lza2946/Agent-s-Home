@@ -84,8 +84,13 @@
     },
     cove: {
       name: '拾潮湾',
-      center: 0.284,
+      center: 0.338,
       alt: '海湾浅滩有潮池、粉红色海螺和一只漂流瓶。栈桥边系着一只去灯塔的小船。',
+    },
+    port: {
+      name: '橘灯埠',
+      center: 0.535,
+      alt: '渡船停在石板广场左侧。沿街有红篷面包铺、蜜橘摊和冒着热气的面馆，海对面是回声屿。',
     },
     tower: { name: '望归灯塔', center: 0.56, alt: '灯塔透镜旁的控制台有一根红色拉杆，玻璃窗外望得见家。' },
     sky: {
@@ -126,6 +131,7 @@
     returnAddress: '',
     postedAt: 0,
     shots: {},
+    neighborhood: E.village?.restore(),
     railway: E.rail?.restore(),
     gifts: [],
     activeStamp: '',
@@ -154,12 +160,13 @@
     s.visited = subset(obj.visited, scenes);
     s.cats = subset(obj.cats, scenes);
     s.stamps = subset(obj.stamps, scenes);
-    s.mail = subset(obj.mail, ['greeting', 'drift', 'dream', 'return']);
+    s.mail = subset(obj.mail, ['greeting', 'drift', 'dream', 'return', ...Object.keys(E.village?.letters || {})]);
     for (const key of Object.keys(cleared)) s.found[key] = obj.found[key] === true;
     s.beam = !!obj.beam && Object.values(s.found).every(Boolean);
     s.scene = scenes.includes(obj.scene) && (s.beam || obj.scene !== 'sky') ? obj.scene : 'garden';
     if (!s.visited.includes(s.scene)) s.visited.push(s.scene);
     s.phase = obj.phase === 'sun' ? 'sun' : 'dusk';
+    s.neighborhood = E.village?.restore(obj.neighborhood);
     s.railway = E.rail?.restore(obj.railway);
     s.name = validString(obj.name, 16).trim();
     s.color = int(obj.color, 0, 3);
@@ -184,6 +191,7 @@
       beam: p.beam === true,
       postedAt: int(p.postedAt, 0, 4102444800000),
       radio: p.radio === true,
+      neighborhood: E.village?.snapshot(p.neighborhood),
       trains: int(p.trains, 0, 5, null),
       found: { flower: !!p.found?.flower, shell: !!p.found?.shell, star: !!p.found?.star },
     });
@@ -387,7 +395,7 @@
         dusk: music * (s.scene === 'sky' ? 0.82 : 0.57),
         shore:
           ambient *
-          { garden: 0.46, glass: 0.28, cove: 0.94, tower: 0.43, home: 0.13, attic: 0.12, sky: 0.04, reef: 0.96 }[
+          { garden: 0.46, glass: 0.28, cove: 0.94, port: 0.65, tower: 0.43, home: 0.13, attic: 0.12, sky: 0.04, reef: 0.96 }[
             s.scene
           ],
         hearth: indoor ? ambient * (s.scene === 'home' ? 0.74 : 0.37) : 0,

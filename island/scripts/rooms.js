@@ -100,7 +100,7 @@
   function residents() {
     const roomList = [...houses.values()]
       .map((r) =>
-        btn(
+        '<div class="doorstep">' + btn(
           'room:' + r.id,
           '<img src="' +
             r.picture +
@@ -112,12 +112,13 @@
             (s.gifts.includes(r.id) ? pixel(r.logo, 'owned') : icon('right', 21)),
           'register-row',
           'aria-label="拜访 ' + esc(r.name) + ' 的' + esc(r.room) + '"'
-        )
+        ) + (E.village?.locator?.(r.id) || '') + '</div>'
       )
       .join('');
     E.open(
       '住户名册',
-      '<p class="leadtext">每位室友都留了一扇门。进屋走走，看看窗外通向哪里。</p><div class="room-list">' +
+      '<p class="leadtext">点房间去串门，点地名就能找到出门的邻居。</p>' +
+        (E.village?.supperLink?.() || '') + '<div class="room-list">' +
         roomList +
         btn(
           'spare',
@@ -196,6 +197,7 @@
         '<p>' +
         esc(r.greeting) +
         '</p></div></div><div class="guest-buttons">' +
+        (E.village?.roomLink?.(id) || '') +
         btn('roomNote:' + id, '读留言', 'link') +
         accent +
         '</div></div>',

@@ -118,6 +118,7 @@ img.pixel {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  overflow: clip;
   touch-action: pan-y pinch-zoom;
 }
 #world {
@@ -1068,6 +1069,12 @@ button.tile:hover,
   }
 }
 @media (max-width: 480px) {
+  #toggles .phase {
+    white-space: nowrap;
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
   .brand {
     width: 107px;
   }

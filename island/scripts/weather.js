@@ -17,6 +17,7 @@
     cove: [1030, 787, 3.13],
     tower: [582, 798, 3.37],
     sky: [650, 677, 2.88],
+    port: [957, 796, 3.28],
     reef: [1065, 535, 2.7],
   });
   const coat = {
@@ -330,6 +331,18 @@
     const q = sin(t * 1.9) * 0.45 + 0.5,
       blink = t % 4.3 < 0.18 || t % 13.6 < 0.17;
     glow(433, 502, 56, '#2bffce', 0.1 + q * 0.11);
+    if (s.neighborhood && E.village.here(s).some((p) => p.id === 'codex')) {
+      // When Codex is walking around the room, the desk shows a pair of little walking boots.
+      for (let i = 0; i < 2; i++) {
+        const x = 410 + 24 * i;
+        const y = 498 - round(5 * sin(t * 4 + i * Math.PI));
+        square(x, y - 10, 11, 18, '#6becc9');
+        square(x + 2, y - 12, 9, 3, '#e5ffe9');
+        square(x + 11, y + 1, 5, 7, '#9fffe4');
+        square(x, y + 8, 16, 3, '#ffda92');
+      }
+      return;
+    }
     for (const x of [414, 448]) {
       const pos = x + round(sin(t * 0.73) * 2);
       square(pos, blink ? 500 : 488, 8, blink ? 4 : 16, '#83ffdb');
@@ -560,6 +573,7 @@
       glow(treasure.x, treasure.y, 26 + q * 12, '#ffd64e', 0.24 + q * 0.14);
     }
     E.atmosphere?.draw?.(ctx, id, t, { day: day(), state: s, live: ctx.canvas === canvas });
+    E.village?.draw?.(ctx, t, s);
     if (catAt[id]) cat(t, id);
   }
   let raf = 0,

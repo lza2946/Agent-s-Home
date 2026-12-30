@@ -17,6 +17,7 @@
   const actions = (E.actions = (...list) => '<div class="actions">' + list.join('') + '</div>');
   const person = () => s.name || '新邻居';
   const letters = {
+    ...E.village?.letters,
     greeting: {
       title: '给第一个来敲门的人',
       sender: 'Codex',
@@ -68,14 +69,12 @@
       ],
     },
   };
-  E.unread = () =>
-    !s.mail.includes('greeting') ||
-    (s.postedAt && !s.mail.includes('return')) ||
-    (E.has('whale') && !s.mail.includes('dream'));
+  E.unread = () => available().some((key) => !s.mail.includes(key));
   const available = () =>
     ['greeting', E.has('bottle') && 'drift', E.has('whale') && 'dream', s.postedAt && 'return']
       .filter(Boolean)
-      .reverse();
+      .reverse()
+      .concat(E.village?.availableMail() || []);
   function read(id) {
     if (!letters[id] || !available().includes(id)) return;
     E.add(id, 'mail');
@@ -85,7 +84,7 @@
       drift: btn('tide', '听听海螺', 'pill'),
       dream: btn('postcard', '寄一张明信片', 'pill'),
       return: goBtn('home', '回家看看'),
-    }[id];
+    }[id] || a.action?.();
     E.open(
       a.title,
       '<div class="postmark">' +
@@ -152,7 +151,9 @@
     const lines =
       s.scene === 'home'
         ? [
-            '你看到屏幕上的两颗小亮点了吗？那是我的眼睛。每次有人来，都会比平时亮一点。',
+            E.village?.where('codex')?.place === 'home'
+              ? '看到屏幕上那双小靴子了吗？我穿着它们从键盘上跳下来了。站在地毯上看，这屋子可真大。'
+              : '屏幕上的两颗小亮点是我的眼睛。出门的时候，靠这台小电脑也能跟你打招呼。',
             '别客气，窗边那个位置是给你留的。',
           ]
         : s.postedAt
@@ -164,6 +165,7 @@
                 '想先去哪儿？你也可以点点画里发光的地方。',
               ];
     speak(title, lines, [
+      ...(E.village ? [['findNeighbor:codex', '去找我，一起散步']] : []),
       s.scene === 'home' ? ['about', '这座岛是怎么来的？'] : ['go:home', '去你住的小屋'],
       ['residents', '翻开住户名册'],
       ['explore', '附近有什么？'],
@@ -235,6 +237,7 @@
       attic: '它和枕头上的鲸鱼，谁先睡着呢？',
       glass: '爪子上沾了一点花粉。',
       cove: '它刚才差点捞到自己的倒影。',
+      port: '汤叔从柜台下端出来一碟小鱼干。原来它早就认得路了。',
       tower: '逗号今天是见习守塔猫。',
       sky: '逗号第一次摸到了真正的云。',
       reef: '它把尾巴垂在看台边，差点钓到一条反光的月影。',
@@ -243,7 +246,7 @@
     E.paint();
     if (s.cats.length >= 7 && !E.has('pet') && fresh) {
       E.add('pet');
-      E.toast('七处脚印集齐，逗号送了你一颗心。', 'heart', 4000);
+      E.toast('第七次在新地方碰面，逗号送了你一颗心。', 'heart', 4000);
     } else
       E.toast(lines[s.scene] + (fresh ? '  ' + s.cats.length + ' / ' + Object.keys(E.places).length : ''), 'heart', 3100);
   }

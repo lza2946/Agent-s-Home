@@ -13,7 +13,7 @@
   const MAX_SPARKS = 70;
   const MAX_PETALS = 48;
   const MAX_EMBERS = 36;
-  const SCENES = ['garden', 'home', 'attic', 'glass', 'cove', 'tower', 'sky', 'reef'];
+  const SCENES = ['garden', 'home', 'attic', 'glass', 'cove', 'tower', 'sky', 'reef', 'port'];
 
   // 确定性哈希与平滑 1D 噪声，让动效告别单一正弦机械循环
   const hash = (n) => {
@@ -293,6 +293,17 @@
           MAX_PETALS
         );
         spawned++;
+      }
+    } else if (scene === 'port') {
+      if (x < 500 && y > 420 && y < 625) {
+        addRipple(x, y, '#c3faff');
+        spawned++;
+      } else if (y > 290 && y < 700) {
+        const color = x < 950 ? '#fff2ce' : x < 1440 ? '#ffbf45' : '#f7fcff';
+        for (let i = 0; i < (isClick ? 8 : 2); i++) {
+          addSpark(x, y, (Math.random() - 0.5) * 68, -34 - Math.random() * 34, color, 2.6, 1);
+          spawned++;
+        }
       }
     } else if (scene === 'cove') {
       if (y > 410) {
@@ -849,6 +860,20 @@
     }
   }
 
+  function drawPort(ctx, t, isDay) {
+    if (!isDay) {
+      const pulse = max(0, cos(t * 0.7)) ** 5;
+      softOrb(ctx, 106, 325, 25 + pulse * 53, '#ffdd97', 0.35 + pulse * 0.4);
+      for (let i = 0; i < 12; i++) {
+        px(ctx, 99 + 13 * sin(t * 2.2 + i * 2), 447 + i * 9, 9, 2, '#ffc67b', 0.28 + 0.23 * sin(t + i));
+      }
+    }
+    for (let i = 0; i < 9; i++) {
+      const phase = (t * 0.36 + hash(i + 7)) % 1;
+      const x = 863 + 16 * sin(i * 7 + phase * 4);
+      px(ctx, x, 523 - 60 * phase, 3, 4, '#ffdb7c', 1 - phase);
+    }
+  }
   function draw(ctx, scene, t, opts = {}) {
     if (!ctx || !SCENES.includes(scene)) return;
     const isDay = !!opts.day;
@@ -870,6 +895,7 @@
       else if (scene === 'attic') drawAttic(ctx, t, isDay, state);
       else if (scene === 'glass') drawGlass(ctx, t, isDay, state);
       else if (scene === 'cove') drawCove(ctx, t, isDay, state);
+      else if (scene === 'port') drawPort(ctx, t, isDay);
       else if (scene === 'tower') drawTower(ctx, t, isDay, state);
       else if (scene === 'sky') drawSky(ctx, t, isDay, state);
       else if (scene === 'reef') drawReef(ctx, t, isDay, state);
