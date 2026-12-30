@@ -28,6 +28,7 @@
     focus = (innerWidth / 2 - ox) / w;
     world.style.transition = smooth && !s.quiet ? 'left .38s ease' : 'none';
     world.style.left = ox + 'px';
+    E.village?.fitVoices?.();
     const thumb = $('panning').firstElementChild;
     thumb.style.width = (innerWidth / w) * 100 + '%';
     thumb.style.left = (-ox / w) * 100 + '%';
@@ -39,15 +40,17 @@
     pan = r <= 1.2;
     if (pan) {
       const pocket = W <= 680 && r <= 1 && !viewOnly;
-      h = pocket ? H - Math.min(H * 0.226, 179) : H;
+      // Leave room below the lawn for a two-line remark and the inventory on short phones.
+      const inset = Math.min(H * 0.355, clamp(H * 0.226, 192, 206));
+      h = pocket ? H - inset : H;
       w = h * ar;
       oy = pocket ? Math.round((H - h) * 0.34) : 0;
       E.panTo(focus, false);
     } else {
       w = clamp(ar * H, W, W * 1.146);
       h = w / ar;
-      if (h > H * 1.235) {
-        h = H * 1.235;
+      if (h > H * 1.142) {
+        h = H * 1.142;
         w = h * ar;
       }
       ox = (W - w) / 2;
@@ -155,6 +158,10 @@
         ['cove', '海湾'],
         ['garden', '前院'],
       ],
+      port: [
+        ['cove', '回渡'],
+        ['garden', '前院'],
+      ],
       tower: [['cove', '海湾'], s.beam ? ['sky', '邮局'] : ['garden', '前院']],
       sky: [
         ['tower', '灯塔'],
@@ -178,6 +185,7 @@
       entries.push({ command, title, x, y, width, height, kind, mx, my, sign });
     const main = (on) => (on ? 'lead' : '');
     if (s.scene === 'garden') {
+      if (E.rail) put('rail', '松针小铁道', 1138, 790, 185, 96, '', 20, 24);
       put('go:home', '进屋', 703, 614, 182, 265, 'lead', 50, 16, 'home');
       put('mailbox', '信箱', 990, 651, 126, 196, E.unread() ? 'post' : '', 50, 14);
       put('go:tower', '望归灯塔', 1476, 464, 195, 147, '', 50, 15);
@@ -287,6 +295,7 @@
       put('go:tower', '望归灯塔', 1492, 315, 130, 120, 'silent');
       put('go:garden', '小屋前院', 225, 300, 210, 145, 'silent');
     }
+    E.village?.spots?.(s, put);
     E.tidepath?.appendTreasureSpot?.(s.scene, put);
     const pet = E.catAt[s.scene];
     if (pet) put('cat', '摸摸逗号', pet[0], pet[1] - 48, 132, 111, 'silent', 40, 23);
@@ -328,10 +337,13 @@
       })
       .join('');
     sideLinks();
+    E.village?.voices?.(points, s);
   }
   function speech() {
     const tall = pan && innerWidth < 680;
     const counts = E.nFound();
+    const local = E.village?.greeting?.(s);
+    if (local) return local;
     const before = {
       garden: '门没锁，进来坐坐吧。',
       home: '嗨，我就住在这台小电脑里。',
@@ -343,6 +355,7 @@
         '你种的花，在家里也开了。',
       ][s.garden],
       cove: '听，海螺在重复浪花的声音。',
+      port: '闻见面包香了吗？左右走走，逛逛摊子吧。',
       tower: '这盏灯还在等三种回声。',
       sky: '抬头，它送了好远的一路信。',
       reef: '海水刚退下去，石板还湿着。找找看那块光滑的大礁石？',
@@ -395,6 +408,7 @@
     );
     document.documentElement.classList.toggle('quiet', s.quiet);
     $('phrase').textContent = speech();
+    E.village?.guide?.();
   };
   E.render = () => {
     game.dataset.scene = s.scene;
@@ -434,6 +448,11 @@
     document.title = E.here() + ' · 回声屿';
     $('place-title').textContent = '当前在' + E.here();
     layout();
+    if (pan && !keep && s.neighborhood?.friend) {
+      const friend = E.village.where(s.neighborhood.friend);
+      const room = Math.max(0, innerWidth / 2 - 42) / w;
+      E.panTo(clamp(focus, friend.x / 1672 - room, friend.x / 1672 + room), false);
+    }
     E.render();
     E.save();
   }
@@ -462,6 +481,8 @@
     try {
       await Promise.all([load.decode(), wait(cut)]);
       if (ref !== serial) return;
+      if (phase === 'sun' && s.phase === 'dusk') E.village?.morning(s.neighborhood);
+      if (id === 'port' && s.neighborhood) s.neighborhood.guest = '';
       display(id, phase, src, keep);
       E.soundscape.mix();
       if (!s.quiet) await wait(30);
@@ -473,7 +494,7 @@
       if (ref === serial) game.classList.remove('changing');
     }
   }
-  E.travel = (id) => enter(id);
+  E.travel = (id, phase) => enter(id, phase);
   E.reloadScene = () => {
     serial++;
     game.classList.remove('changing');
@@ -590,5 +611,9 @@
   const initial = Object.hasOwn(E.places, first) && (first !== 'sky' || s.beam) ? first : s.scene;
   display(initial, s.phase, E.source(initial), false);
   if (first === 'map') E.run('map');
+  if (first === 'rail') E.run('rail');
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#rail' && !(E.dialog.open && E.dialog.classList.contains('rail-view'))) E.run('rail');
+  });
   if (!E.canSave) E.toast('浏览器关闭了本地存储，临走前可在设置里导出存档。');
 })();

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const E = window.Echo,
-    { state: s, $, btn, esc, icon, pixel, actions } = E;
+    { state: s, $, btn, esc, icon, pixel, actions, goBtn } = E;
   const cache = new Map(),
     sources = new Map();
   const notes = {
@@ -9,6 +9,7 @@
     home: '窗边坐得下两个人，茶杯里的海还是热的。',
     attic: '我在夜空里画了一间房子，少画了一扇门，好让星星进来。',
     cove: '海水每退一步，就有一朵浪花替它回来。',
+    port: '面包还没凉，回家的船已经在岸边等我了。',
     glass: '今天种下一阵风。等花开了，送一枝给窗边的你。',
     tower: '海的那一头也能看见你的窗子。亮一下，我就知道你在。',
     sky: '从云上低头，能看见你给我留的那盏灯。我认得回家的路了。',
@@ -27,11 +28,15 @@
       beam: s.beam,
       postedAt: s.postedAt,
       radio: E.has('radio'),
+      neighborhood: E.village?.snapshot(s.neighborhood),
+      trains: s.railway?.cleared || 0,
     };
   }
   function remember(p) {
     const { scene, phase, at, color, garden, found, beam, postedAt, radio } = p;
-    s.shots[scene] = { scene, phase, at, color, garden, found: { ...found }, beam, postedAt, radio };
+    const trains = p.trains ?? null;
+    const neighborhood = E.village?.snapshot(p.neighborhood);
+    s.shots[scene] = { scene, phase, at, color, garden, found: { ...found }, beam, postedAt, radio, trains, neighborhood };
     E.add(scene, 'stamps');
     E.save();
   }
@@ -63,6 +68,8 @@
     if (cache.size > 3) cache.delete(cache.keys().next().value);
     return request;
   }
+  // Canvas exports under file:// use the locally packed illustration to stay origin-clean.
+  E.printBase = getSource;
   function frame(w, h) {
     const c = document.createElement('canvas');
     c.width = w;
@@ -328,7 +335,7 @@
           .join('') +
         '</div>' +
         actions(btn('inbox', '信箱', 'link'), btn('camera', '现在拍一张', 'pill')),
-      { sub: '已经收藏   /   ' + s.stamps.length + ' · 7', cls: 'photo' }
+      { sub: '已经收藏   /   ' + s.stamps.length + ' · ' + Object.keys(E.places).length, cls: 'photo' }
     );
   }
   function compose(input) {

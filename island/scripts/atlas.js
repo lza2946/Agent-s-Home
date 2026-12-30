@@ -42,6 +42,7 @@
       ['attic', 43, 12, 43, 16],
       ['glass', 20.1, 54, 20, 43],
       ['cove', 45, 72, 48, 67],
+      ['port', 87, 62, 87, 62],
       ['tower', 82, 44, 83, 27],
       ['sky', 65, 22, 66, 22],
       ['reef', 73, 76, 73, 72],
@@ -90,13 +91,14 @@
     E.open(
       '回声屿航海图',
       '<div class="archipelago"><img src="island/scenes/chart.png" alt="花房、小屋、沙滩和对岸灯塔之间的航线。">' +
-        reefLine +
+        reefLine + (E.village?.route || '') +
         '<div class="chart-heading"><strong>回声屿航海图</strong><span>' +
         s.visited.length +
         ' / ' +
         totalPlaces +
         ' &nbsp; 已到访</span></div><div class="map-anchors">' +
         screen +
+        (E.rail?.mapLink?.() || '') +
         '</div></div>' +
         '<div class="map-foot"><span>' +
         icon('pin', 18) +
@@ -143,7 +145,7 @@
       ['tea', '薄荷茶', '杯底藏了一头鲸。', 'heart', 'go:home'],
       ['bottle', '漂流瓶的信', '玻璃上结了一层盐霜。', 'mail', 'read:drift'],
       ['whale', '邮差的信', '回声屿上空，来自阿洄。', 'whale', 'read:dream'],
-      ['pet', '逗号的心', '七个地方，一只跟屁猫。', 'cat0', 'cats'],
+      ['pet', '逗号的心', '走到哪儿都能碰见它。', 'cat0', 'cats'],
     ];
     E.open(
       '随身背包',
@@ -153,7 +155,9 @@
         '<div class="trio">' +
         items +
         '</div><h3>沿途的小事</h3><div class="group">' +
+        (E.village?.bag?.() || '') +
         row('cats', '逗号的脚印', s.cats.length + ' / ' + Object.keys(E.places).length + ' 处摸过它的脑袋', 'cat1') +
+        (E.rail ? row('railBook', '松针小铁道 · 车票夹', s.railway.cleared + ' / 5 段已通车', 'map') : '') +
         row('inbox', '岛上的信件', '已拆 ' + s.mail.length + ' 封 · 寄回 ' + s.sent.length + ' 张', 'mail') +
         row('stamps', '住户的邮票册', '已收藏 ' + E.stickers().length + ' 枚 · 去茶几旁拜访住户', 'book') +
         (E.tidepath

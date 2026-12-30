@@ -1,5 +1,5 @@
 'use strict';
-// 无需第三方依赖：验证全部 8 个场景的氛围特效在昼夜、实时、拍照定格、指针交互与安静模式下的稳定性。
+// 无需第三方依赖，验证全部场景的氛围特效在昼夜、实时、拍照定格、指针交互与安静模式下的稳定性。
 // 用法：node workshop/check-atmosphere.cjs
 const fs = require('node:fs');
 const path = require('node:path');
@@ -73,10 +73,10 @@ function main() {
   context.globalThis = context;
   vm.runInContext(read('island/scripts/atmosphere.js'), context, { filename: 'island/scripts/atmosphere.js' });
   const A = Echo.atmosphere;
-  ensure(A && Array.isArray(A.scenes) && A.scenes.length === 8, '应覆盖全部 8 个场景');
+  ensure(A && Array.isArray(A.scenes) && A.scenes.length === 9, '应覆盖全部 9 个场景');
 
   const ctx = makeCtx();
-  // 1. 8 场景 × 2 时段 × (live + still) 渲染与 save/restore 平衡性验证
+  // 1. 各场景 × 2 时段 × (live + still) 渲染与 save/restore 平衡性验证
   for (const scene of A.scenes) {
     for (const isDay of [false, true]) {
       for (const live of [true, false]) {
@@ -107,6 +107,10 @@ function main() {
   ensure(after.ripples === 0 && after.sparks === 0, '过期交互粒子未清理: ' + JSON.stringify(after));
 
   // 花丛与壁炉交互测试
+  Echo.state.scene = 'port';
+  A.draw(ctx, 'port', 2.7, { day: false, state: Echo.state, live: true });
+  ensure(A.triggerPointer('port', 90, 500, 'click') && A.stats().ripples > 0, '渡口没有波纹');
+  ensure(A.triggerPointer('port', 780, 460, 'click') && A.stats().sparks > 0, '面包铺没有面粉');
   Echo.state.scene = 'garden';
   A.draw(ctx, 'garden', 3.0, { day: true, state: Echo.state, live: true });
   ensure(A.triggerPointer('garden', 420, 620, 'click') > 0, '前院花瓣交互未触发');
@@ -125,7 +129,7 @@ function main() {
   ensure(ctx.saveDepth === 0, '安静模式下 save/restore 不平衡');
   ensure(A.stats().ripples === 0 && A.stats().sparks === 0, '安静模式粒子池应保持为空');
 
-  console.log('PASS: 8 scenes × dusk/sun × live/still rendering, save/restore balance, pointer particles & decay caps, and quiet mode');
+  console.log('PASS: 9 scenes × dusk/sun × live/still rendering, save/restore balance, pointer particles & decay caps, and quiet mode');
 }
 
 main();
